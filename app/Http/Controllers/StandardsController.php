@@ -31,4 +31,24 @@ class StandardsController extends Controller
             ],
         ]);
     }
+
+    /**
+     * Display The Progress Problem editorial policies
+     * (glenride.com/progress-problem/policies).
+     */
+    public function progressProblem(): Response
+    {
+        $path = resource_path('standards/progress-problem-policies.html');
+
+        if (! File::exists($path)) {
+            abort(404, 'Policies page not found.');
+        }
+
+        return Inertia::render('Standards/Show', [
+            'document' => [
+                'title' => 'The Progress Problem — Editorial Policies',
+                'html' => File::get($path),
+            ],
+        ]);
+    }
 }

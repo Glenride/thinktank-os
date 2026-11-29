@@ -102,6 +102,7 @@ Route::get('/attestations/{key}', [AttestationController::class, 'show'])->name(
 
 // Public Glenride standards
 Route::get('/standards', [StandardsController::class, 'show'])->name('standards.show');
+Route::get('/progress-problem/policies', [StandardsController::class, 'progressProblem'])->name('progress-problem.policies');
 
 // Public Glenride legal documents (canonical home is glenride.com)
 Route::get('/terms', [LegalController::class, 'terms'])->name('legal.terms');

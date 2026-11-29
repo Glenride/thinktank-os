@@ -42,4 +42,8 @@ In an era of manufactured credibility, we show our work. Every claim has a trail
 
 That's what you're getting when you read Glenride: research you can check, from people who'll admit when they're wrong.
 
+## The Progress Problem
+
+*The Progress Problem* is our independent intellectual publication, published by Glenride Media. It examines whether the systems shaping human progress — including Glenride's own products — actually make life better. Its editorial policies, including editorial independence and conflict-of-interest disclosure, are published at [The Progress Problem — Editorial Policies](/progress-problem/policies).
+
 — D'Vaughn House, Founder
