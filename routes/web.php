@@ -107,6 +107,12 @@ Route::get('/progress-problem/policies', [StandardsController::class, 'progressP
 // Public Glenride legal documents (canonical home is glenride.com)
 Route::get('/terms', [LegalController::class, 'terms'])->name('legal.terms');
 Route::get('/privacy', [LegalController::class, 'privacy'])->name('legal.privacy');
+Route::get('/legal/aup', [LegalController::class, 'aup'])->name('legal.aup');
+Route::get('/legal/ai-governance', [LegalController::class, 'aiGovernance'])->name('legal.ai-governance');
+Route::get('/legal/dpa', [LegalController::class, 'dpa'])->name('legal.dpa');
+Route::get('/legal/subprocessors', [LegalController::class, 'subprocessors'])->name('legal.subprocessors');
+Route::get('/legal/cookies', [LegalController::class, 'cookies'])->name('legal.cookies');
+Route::get('/legal/security', [LegalController::class, 'security'])->name('legal.security');
 
 // Public Essays
 Route::get('/essays', [EssayController::class, 'index'])->name('essays.index');
