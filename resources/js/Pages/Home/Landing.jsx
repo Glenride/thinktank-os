@@ -174,11 +174,6 @@ export default function Landing({ auth }) {
                         Putting Intelligence to Work.
                     </h1>
                     <p className="mt-6 max-w-2xl text-xl leading-relaxed text-paper/90">
-                        Knowledge is abundant. Technology is advancing. But
-                        turning what we know into meaningful progress remains
-                        one of our greatest challenges.
-                    </p>
-                    <p className="mt-5 max-w-2xl text-lg leading-relaxed text-paper/85">
                         Glenride brings together research, artificial
                         intelligence, and engineering to solve complex problems
                         and develop practical solutions.
@@ -215,10 +210,20 @@ export default function Landing({ auth }) {
                             to put our capabilities to work.
                         </h2>
                         <p className={`mt-6 ${BODY_TEXT}`}>
+                            Knowledge is abundant. Technology is advancing.
+                        </p>
+                        <p className={`mt-4 ${BODY_TEXT}`}>
+                            But turning what we know into meaningful progress
+                            remains one of our greatest challenges.
+                        </p>
+                        <p className={`mt-4 ${BODY_TEXT}`}>
                             The world isn&apos;t short on information,
-                            research, or technology. What&apos;s missing is the
-                            ability to connect these resources and translate
-                            them into meaningful results.
+                            research, or technology.
+                        </p>
+                        <p className={`mt-4 ${BODY_TEXT}`}>
+                            What&apos;s missing is the ability to connect these
+                            resources and translate them into meaningful
+                            results.
                         </p>
                     </div>
 
@@ -246,8 +251,11 @@ export default function Landing({ auth }) {
 
                     <p className="mt-10 max-w-3xl text-sm leading-relaxed text-ink-soft dark:text-cream-soft">
                         Statistics reflect different surveys, populations, and
-                        reporting periods. See the underlying research for
-                        definitions and methodology.
+                        reporting periods.
+                    </p>
+                    <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft dark:text-cream-soft">
+                        See the underlying research for definitions and
+                        methodology.
                     </p>
                     <p className={`mt-6 max-w-3xl ${BODY_TEXT}`}>
                         The evidence points to a common problem: our ability
@@ -275,12 +283,22 @@ export default function Landing({ auth }) {
                             Progress requires more than discovery. It requires
                             application.
                         </h2>
-                        <p className={`mt-6 ${BODY_TEXT}`}>
-                            A research finding is only as valuable as what we
-                            can do with it. Information is only useful when it
-                            helps us understand something. Technology only
-                            fulfills its potential when it solves a meaningful
-                            problem.
+                        <div className="mt-10 divide-y divide-line border-y border-line dark:divide-line-dark dark:border-line-dark">
+                            <p className="py-5 font-display text-2xl font-bold leading-snug text-ink dark:text-cream">
+                                A research finding is only as valuable as what
+                                we can do with it.
+                            </p>
+                            <p className="py-5 font-display text-2xl font-bold leading-snug text-ink dark:text-cream">
+                                Information is only useful when it helps us
+                                understand something.
+                            </p>
+                            <p className="py-5 font-display text-2xl font-bold leading-snug text-ink dark:text-cream">
+                                Technology only fulfills its potential when it
+                                solves a meaningful problem.
+                            </p>
+                        </div>
+                        <p className="mt-8 font-display text-2xl font-bold text-sienna-deep dark:text-sienna">
+                            Glenride exists to connect those capabilities.
                         </p>
                         <details>
                             <summary className={SUMMARY_CLS}>
@@ -292,10 +310,6 @@ export default function Landing({ auth }) {
                                     progress exist at the intersection of human
                                     intelligence, scientific inquiry, and
                                     technological innovation.
-                                </p>
-                                <p className={BODY_TEXT}>
-                                    Glenride exists to connect those
-                                    capabilities.
                                 </p>
                             </div>
                         </details>
@@ -502,31 +516,41 @@ export default function Landing({ auth }) {
                             An institution built around the possibilities of
                             progress.
                         </h2>
-                        <p className={`mt-6 ${BODY_TEXT}`}>
-                            Glenride is more than an individual product or
-                            service. We are building an independent institution
-                            that brings together human intelligence, emerging
-                            technologies, and entrepreneurial initiative to
-                            address problems worth solving.
-                        </p>
+                        <div className="mt-10 space-y-6">
+                            <p className="font-display text-xl font-bold leading-snug text-ink dark:text-cream">
+                                Glenride is more than an individual product or
+                                service.
+                            </p>
+                            <p className="font-display text-xl font-bold leading-snug text-ink dark:text-cream">
+                                We believe progress is a collective endeavor.
+                            </p>
+                            <p className="font-display text-xl font-bold leading-snug text-ink dark:text-cream">
+                                The greatest problems require more than isolated
+                                expertise.
+                            </p>
+                            <p className="font-display text-xl font-bold leading-snug text-ink dark:text-cream">
+                                They require people, ideas, and capabilities
+                                working together.
+                            </p>
+                        </div>
                         <details>
                             <summary className={SUMMARY_CLS}>
                                 Continue reading
                             </summary>
                             <div className="mt-5 space-y-5">
                                 <p className={BODY_TEXT}>
+                                    We are building an independent institution
+                                    that brings together human intelligence,
+                                    emerging technologies, and entrepreneurial
+                                    initiative to address problems worth
+                                    solving.
+                                </p>
+                                <p className={BODY_TEXT}>
                                     Our ambition is to create an environment
                                     where research informs innovation,
                                     innovation produces practical applications,
                                     and successful solutions create
                                     opportunities for further discovery.
-                                </p>
-                                <p className={BODY_TEXT}>
-                                    We believe progress is a collective
-                                    endeavor. The greatest problems require
-                                    more than isolated expertise. They require
-                                    people, ideas, and capabilities working
-                                    together.
                                 </p>
                             </div>
                         </details>

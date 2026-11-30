@@ -89,7 +89,11 @@ TRESS_PATHS=(
 # - Manuscripts / Portfolio / Profile: internal tooling behind auth.
 #   Public rebrand pass pending; not customer-facing brand surfaces.
 # - sop-outline: legitimate "No hype beyond the evidence" line, not hype copy.
+# - "Pioneering Human and AI Synergy for the Greatest Good" is D'Vaughn's
+#   own tagline (Nov 29, 2026), which supersedes the Nov 20 lexicon ban on
+#   "Synergy" for that exact phrase only.
 EXCEPTIONS=(
+  "Pioneering Human and AI Synergy"
   "resources/essays/power-wisdom-gap"
   "resources/js/Pages/Auth"
   "resources/js/Pages/Manuscripts"

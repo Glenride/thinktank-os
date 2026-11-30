@@ -25,18 +25,23 @@ export default function About({ auth }) {
 
                 <p className="mt-6 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
                     Glenride is an independent research and innovation
-                    institution. We close the gap between knowledge and
-                    application, technological capability and practical
-                    results, and human potential and meaningful progress.
+                    institution.
+                </p>
+                <p className="mt-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
+                    We close the gap between knowledge and application,
+                    technological capability and practical results, and human
+                    potential and meaningful progress.
                 </p>
                 <p className="mt-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
                     We bring together research, artificial intelligence, and
                     engineering to investigate complex problems and develop
-                    practical solutions. We help businesses and institutions
-                    make better decisions, researchers and professionals
-                    translate knowledge into application, and entrepreneurs and
-                    innovators turn promising ideas into viable products and
-                    ventures.
+                    practical solutions.
+                </p>
+                <p className="mt-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
+                    We help businesses and institutions make better decisions,
+                    researchers and professionals translate knowledge into
+                    application, and entrepreneurs and innovators turn
+                    promising ideas into viable products and ventures.
                 </p>
                 <p className="mt-5 font-display text-xl font-bold text-sienna-deep dark:text-sienna">
                     Pioneering Human and AI Synergy for the Greatest Good.
@@ -181,8 +186,10 @@ export default function About({ auth }) {
                 <p className="mt-4 leading-relaxed text-ink-soft dark:text-cream-soft">
                     Glenride was founded in 2017 by D&apos;Vaughn House, an
                     Independent AI Orchestrator. He is the founder and the
-                    author of the briefs in the Vanguard Library. There is
-                    no outside ownership and no venture funding.
+                    author of the briefs in the Vanguard Library.
+                </p>
+                <p className="mt-4 leading-relaxed text-ink-soft dark:text-cream-soft">
+                    There is no outside ownership and no venture funding.
                 </p>
                 <p className="mt-4 leading-relaxed text-ink-soft dark:text-cream-soft">
                     The Glenride Council on AI &amp; Supply-Chain Resilience
@@ -195,8 +202,11 @@ export default function About({ auth }) {
                 </h2>
                 <p className="mt-4 leading-relaxed text-ink-soft dark:text-cream-soft">
                     Glenride is self-funded. The store, executive briefings,
-                    and salons fund the work. There are no sponsors, and no
-                    buyer or funder shapes the findings.
+                    and salons fund the work.
+                </p>
+                <p className="mt-4 leading-relaxed text-ink-soft dark:text-cream-soft">
+                    There are no sponsors, and no buyer or funder shapes the
+                    findings.
                 </p>
 
                 <h2 className="mt-14 font-display text-2xl font-bold text-ink dark:text-cream">
