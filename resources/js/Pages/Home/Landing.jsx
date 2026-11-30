@@ -12,33 +12,77 @@ const BODY_BAND_IMAGES = [
     '/images/heroes/hero-resilience.webp',
 ];
 
-const RESEARCH_AREAS = [
+const PROBLEM_STATS = [
     {
-        name: 'Supply-Chain Resilience',
-        line: 'Understanding the systems behind essential goods, identifying vulnerabilities, and examining what happens when critical links fail.',
+        figure: '80%',
+        label: 'AI improves individual productivity.',
+        line: 'But only 37% of organizations report positive operating earnings contributions from AI.',
+        source: 'McKinsey, 2026',
     },
     {
-        name: 'Pharmaceutical Intelligence',
-        line: 'Evaluating drug shortage information and pharmaceutical data to provide clear, source-attributed intelligence.',
+        figure: '$5M+',
+        label: 'Annual losses from poor data quality.',
+        line: 'More than a quarter of surveyed organizations estimate losses above this threshold.',
+        source: 'IBM Institute for Business Value, 2025',
     },
     {
-        name: 'Applied AI and Enterprise Software',
-        line: 'Building practical software systems that turn research, data, and institutional knowledge into useful capabilities.',
+        figure: '41%',
+        label: 'Identify excessive costs as an innovation barrier.',
+        line: 'Businesses face significant obstacles to turning opportunities into innovation.',
+        source: 'NSF / NCSES',
+    },
+    {
+        figure: '$765B',
+        label: 'U.S. business domestic R&D investment.',
+        line: 'Despite enormous investment, translating knowledge into practical results remains challenging.',
+        source: 'NSF, 2024',
     },
 ];
 
-const WORK_STEPS = [
+const APPROACH_STEPS = [
     {
-        verb: 'Investigate.',
-        line: 'Identify vulnerabilities, examine evidence, and understand the systems behind complex problems.',
+        number: '01',
+        name: 'Research',
+        line: 'Investigate complex problems, examine evidence, and challenge conventional assumptions.',
     },
     {
-        verb: 'Build.',
-        line: 'Develop software, analytical tools, and practical models that address what the research reveals.',
+        number: '02',
+        name: 'Intelligence',
+        line: 'Transform fragmented information into reliable, structured, actionable knowledge.',
     },
     {
-        verb: 'Verify.',
-        line: 'Document the evidence, methodology, and results so others can independently examine the work.',
+        number: '03',
+        name: 'Technology',
+        line: 'Develop AI systems, software, and digital infrastructure that expand human capabilities.',
+    },
+    {
+        number: '04',
+        name: 'Innovation',
+        line: 'Turn discoveries and opportunities into new products, services, and ventures.',
+    },
+    {
+        number: '05',
+        name: 'Implementation',
+        line: 'Build, test, deploy, and improve solutions that address real-world problems.',
+    },
+];
+
+const AUDIENCES = [
+    {
+        name: 'Organizations',
+        line: 'Better intelligence, decision-making, and operational capabilities.',
+    },
+    {
+        name: 'Researchers and Institutions',
+        line: 'Research infrastructure, analytical tools, and practical applications.',
+    },
+    {
+        name: 'Entrepreneurs',
+        line: 'Research, engineering, and development capabilities to bring ideas to life.',
+    },
+    {
+        name: 'Innovators',
+        line: 'Technology and interdisciplinary collaboration to solve difficult problems.',
     },
 ];
 
@@ -90,52 +134,33 @@ function VisualFrame({ title, src, height = 720 }) {
     );
 }
 
-const VISUAL_HEADING =
+const SECTION_HEADING =
     'font-display text-3xl font-bold tracking-tight text-ink dark:text-cream sm:text-4xl';
 
-const CURATED_FALLBACK = {
-    id: 'featured-monograph-1',
-    title: 'Autonomous Agentic Governance in High-Assurance Sectors',
-    abstract:
-        'A strategic framework addressing the latency gap between rapid algorithmic decision-making and human moral verification across clinical trial data pipelines and defense infrastructure.',
-    published_at: '2026-09-15',
-    attestation_public_id: null,
-    record_version: null,
-};
+const BODY_TEXT =
+    'text-lg leading-relaxed text-ink-soft dark:text-cream-soft';
 
-function formatDate(value) {
-    if (!value) return null;
-    return new Date(value).toLocaleDateString('en-US', {
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric',
-    });
-}
+const SUMMARY_CLS =
+    'mt-6 inline-flex cursor-pointer items-center gap-2 font-mono text-sm font-semibold text-sienna-deep transition hover:text-ink dark:text-sienna dark:hover:text-cream [&::-webkit-details-marker]:hidden';
 
-export default function Landing({
-    featuredBriefs = [],
-    publishedCount = 0,
-    attestationCount = 0,
-    attestationIssuedCount = null,
-    attestationAnchoredCount = null,
-    essayCount = 0,
-    auth,
-}) {
-    const briefs = featuredBriefs.length > 0 ? featuredBriefs : [CURATED_FALLBACK];
-
+export default function Landing({ auth }) {
     return (
         <div className="min-h-screen bg-paper font-serif text-ink selection:bg-sienna selection:text-ink dark:bg-night dark:text-cream">
-            <Head title="Supply chains, seen clearly." />
+            <Head title="Putting Intelligence to Work.">
+                <meta
+                    name="description"
+                    content="Glenride is an independent research and innovation institution. We close the gap between knowledge and application, technological capability and practical results, and human potential and meaningful progress."
+                />
+            </Head>
 
             <InstitutionalHeader
                 auth={auth}
                 active="home"
-                subtitle="Independent, AI-Native Think Tank"
+                navVariant="institutional"
+                subtitle="Independent Research and Innovation Institution"
             />
 
-            {/* Hero — one message, not a rotation. A visitor should know
-                what Glenride is, what it does, and why it matters in the
-                first screen. */}
+            {/* Hero — the central idea, in the first screen. */}
             <section className="relative overflow-hidden bg-ink">
                 <img
                     src="/images/heroes/hero-port-sunset.webp"
@@ -145,169 +170,177 @@ export default function Landing({
                 />
                 <div className="absolute inset-0 bg-ink/65" />
                 <div className="relative mx-auto max-w-7xl px-6 py-28 lg:px-8 lg:py-36">
-                    <p className="font-mono text-xs uppercase tracking-widest text-paper/70">
-                        Independent, AI-Native Think Tank
-                    </p>
-                    <h1 className="mt-6 max-w-3xl font-display text-5xl font-bold leading-tight tracking-tight text-paper sm:text-6xl">
-                        Supply chains, seen clearly.
+                    <h1 className="max-w-3xl font-display text-5xl font-bold leading-tight tracking-tight text-paper sm:text-6xl">
+                        Putting Intelligence to Work.
                     </h1>
-                    <p className="mt-6 font-display text-2xl font-bold text-sienna">
-                        Built to be checked.
+                    <p className="mt-6 max-w-2xl text-xl leading-relaxed text-paper/90">
+                        Knowledge is abundant. Technology is advancing. But
+                        turning what we know into meaningful progress remains
+                        one of our greatest challenges.
                     </p>
-                    <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-paper/85">
-                        <p>
-                            Critical systems rarely fail without warning. The
-                            signals are there—in the data, the dependencies,
-                            and the decisions made along the way.
-                        </p>
-                        <p>
-                            Glenride investigates vulnerabilities in the
-                            systems modern life depends on, turning fragmented
-                            information into actionable intelligence that
-                            people can examine, verify, and use.
-                        </p>
-                    </div>
+                    <p className="mt-5 max-w-2xl text-lg leading-relaxed text-paper/85">
+                        Glenride brings together research, artificial
+                        intelligence, and engineering to solve complex problems
+                        and develop practical solutions.
+                    </p>
+                    <p className="mt-8 font-display text-2xl font-bold text-sienna">
+                        Pioneering Human and AI Synergy for the Greatest Good.
+                    </p>
                     <div className="mt-10 flex flex-wrap gap-4">
-                        <Link
-                            href={route('research.index')}
+                        <a
+                            href="#work"
                             className="rounded-full bg-sienna px-6 py-3 text-sm font-semibold text-ink transition hover:bg-sienna-deep hover:text-paper"
                         >
-                            Explore Our Research
-                        </Link>
-                        <Link
-                            href={route('library.index')}
+                            Explore Our Work
+                        </a>
+                        <a
+                            href="#approach"
                             className="rounded-full border border-paper/60 px-6 py-3 text-sm font-semibold text-paper transition hover:border-paper hover:bg-paper/10"
                         >
-                            Enter the Vanguard Library
-                        </Link>
+                            Our Approach
+                        </a>
                     </div>
-                    {!auth?.user && (
-                        <p className="mt-10 font-mono text-xs uppercase tracking-widest text-paper/60">
-                            Fellows and scholars —{' '}
-                            <Link
-                                href={route('login')}
-                                className="font-semibold text-paper underline decoration-sienna decoration-2 underline-offset-4 transition hover:text-sienna"
-                            >
-                                Scholar sign in
-                            </Link>
-                        </p>
-                    )}
                 </div>
             </section>
 
-            {/* What Glenride is — the power-wisdom gap */}
+            {/* The problem — the evidence, up front. */}
             <section
-                id="about"
+                id="problem"
                 className="border-b border-line dark:border-line-dark"
             >
                 <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
                     <div className="max-w-3xl">
-                        <h2 className="font-display text-3xl font-bold tracking-tight text-ink dark:text-cream sm:text-4xl">
-                            Closing the power-wisdom gap.
+                        <h2 className={SECTION_HEADING}>
+                            We&apos;re advancing faster than we&apos;re learning
+                            to put our capabilities to work.
                         </h2>
-                        <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                            <p>
-                                Technology expands what we can do. Evidence
-                                and sound judgment help us decide what we
-                                should do.
-                            </p>
-                            <p>
-                                Glenride is an independent, AI-native think
-                                tank studying the vulnerabilities,
-                                dependencies, and emerging risks within
-                                critical systems.
-                            </p>
-                            <p>
-                                We combine independent research, artificial
-                                intelligence, and human judgment to identify
-                                problems, evaluate evidence, and develop
-                                practical solutions.
-                            </p>
-                            <p>— D'Vaughn House, Founder</p>
-                        </div>
-
-                        <VisualFrame
-                            title="Power and wisdom"
-                            src="/visuals/power-wisdom.html"
-                            height={720}
-                        />
-                    </div>
-
-                    <dl className="mt-14 border-t border-line dark:border-line-dark">
-                        {RESEARCH_AREAS.map((area) => (
-                            <div
-                                key={area.name}
-                                className="grid gap-2 border-b border-line py-7 dark:border-line-dark sm:grid-cols-3 sm:gap-8"
-                            >
-                                <dt className="font-display text-xl font-bold text-ink dark:text-cream">
-                                    {area.name}
-                                </dt>
-                                <dd className="text-base leading-relaxed text-ink-soft dark:text-cream-soft sm:col-span-2">
-                                    {area.line}
-                                </dd>
-                            </div>
-                        ))}
-                    </dl>
-                </div>
-            </section>
-
-            {/* Research that moves beyond the page */}
-            <section className="border-b border-line dark:border-line-dark">
-                <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-                    <div className="max-w-3xl">
-                        <h2 className={VISUAL_HEADING}>
-                            Research that moves beyond the page.
-                        </h2>
-                        <p className="mt-6 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                            We believe research should do more than describe
-                            problems. It should help people understand them,
-                            test possible solutions, and make better decisions.
+                        <p className={`mt-6 ${BODY_TEXT}`}>
+                            The world isn&apos;t short on information,
+                            research, or technology. What&apos;s missing is the
+                            ability to connect these resources and translate
+                            them into meaningful results.
                         </p>
                     </div>
-                    <div className="mt-10 grid gap-8 border-t border-line pt-10 dark:border-line-dark md:grid-cols-3">
-                        {WORK_STEPS.map((step) => (
-                            <div key={step.verb}>
-                                <h3 className="font-display text-xl font-bold text-ink dark:text-cream">
-                                    {step.verb}
-                                </h3>
-                                <p className="mt-3 leading-relaxed text-ink-soft dark:text-cream-soft">
-                                    {step.line}
+
+                    <div className="mt-14 grid gap-x-12 gap-y-12 sm:grid-cols-2">
+                        {PROBLEM_STATS.map((stat) => (
+                            <div
+                                key={stat.figure}
+                                className="border-t-2 border-ink pt-6 dark:border-cream"
+                            >
+                                <p className="font-display text-6xl font-bold tracking-tight text-sienna-deep dark:text-sienna">
+                                    {stat.figure}
+                                </p>
+                                <p className="mt-4 font-display text-xl font-bold text-ink dark:text-cream">
+                                    {stat.label}
+                                </p>
+                                <p className="mt-2 leading-relaxed text-ink-soft dark:text-cream-soft">
+                                    {stat.line}
+                                </p>
+                                <p className="mt-3 font-mono text-xs uppercase tracking-widest text-ink-soft dark:text-cream-soft">
+                                    {stat.source}
                                 </p>
                             </div>
                         ))}
                     </div>
-                    <p className="mt-10 max-w-3xl text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                        The objective is not simply to produce more
-                        information. It is to make information more useful,
-                        reliable, and accountable.
+
+                    <p className="mt-10 max-w-3xl text-sm leading-relaxed text-ink-soft dark:text-cream-soft">
+                        Statistics reflect different surveys, populations, and
+                        reporting periods. See the underlying research for
+                        definitions and methodology.
                     </p>
+                    <p className={`mt-6 max-w-3xl ${BODY_TEXT}`}>
+                        The evidence points to a common problem: our ability
+                        to generate knowledge and technological capabilities is
+                        advancing faster than our ability to put them to
+                        effective use.
+                    </p>
+
+                    <VisualFrame
+                        title="Power and wisdom"
+                        src="/visuals/power-wisdom.html"
+                        height={720}
+                    />
                 </div>
             </section>
 
-            {/* Human and AI — AI prepares, humans decide */}
-            <section className="border-b border-line dark:border-line-dark">
+            {/* The thesis — progress requires application. */}
+            <section
+                id="thesis"
+                className="border-b border-line dark:border-line-dark"
+            >
                 <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
                     <div className="max-w-3xl">
-                        <h2 className={VISUAL_HEADING}>
-                            AI prepares. Humans decide.
+                        <h2 className={SECTION_HEADING}>
+                            Progress requires more than discovery. It requires
+                            application.
                         </h2>
-                        <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                            <p>
-                                Artificial intelligence can accelerate
-                                research, organize information, identify
-                                patterns, and prepare analysis.
-                            </p>
-                            <p>
-                                But important decisions require human judgment
-                                and accountability.
-                            </p>
-                            <p>
-                                At Glenride, AI supports the work. People
-                                remain responsible for evaluating evidence,
-                                interpreting findings, and making decisions.
-                            </p>
-                        </div>
+                        <p className={`mt-6 ${BODY_TEXT}`}>
+                            A research finding is only as valuable as what we
+                            can do with it. Information is only useful when it
+                            helps us understand something. Technology only
+                            fulfills its potential when it solves a meaningful
+                            problem.
+                        </p>
+                        <details>
+                            <summary className={SUMMARY_CLS}>
+                                Continue reading
+                            </summary>
+                            <div className="mt-5 space-y-5">
+                                <p className={BODY_TEXT}>
+                                    We believe the greatest opportunities for
+                                    progress exist at the intersection of human
+                                    intelligence, scientific inquiry, and
+                                    technological innovation.
+                                </p>
+                                <p className={BODY_TEXT}>
+                                    Glenride exists to connect those
+                                    capabilities.
+                                </p>
+                            </div>
+                        </details>
                     </div>
+                </div>
+            </section>
+
+            {/* Our approach — five capabilities, one continuous process. */}
+            <section
+                id="approach"
+                className="border-b border-line dark:border-line-dark"
+            >
+                <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+                    <div className="max-w-3xl">
+                        <h2 className={SECTION_HEADING}>
+                            From understanding problems to building solutions.
+                        </h2>
+                        <p className={`mt-6 ${BODY_TEXT}`}>
+                            Rather than treating research, intelligence, and
+                            technology as separate disciplines, we bring them
+                            together in a continuous process.
+                        </p>
+                    </div>
+
+                    <ol className="mt-12 border-t border-line dark:border-line-dark">
+                        {APPROACH_STEPS.map((step) => (
+                            <li
+                                key={step.number}
+                                className="grid gap-2 border-b border-line py-7 dark:border-line-dark sm:grid-cols-[5rem_1fr] sm:gap-8"
+                            >
+                                <span className="font-mono text-sm font-semibold tracking-widest text-sienna-deep dark:text-sienna">
+                                    {step.number}
+                                </span>
+                                <div>
+                                    <h3 className="font-display text-xl font-bold text-ink dark:text-cream">
+                                        {step.name}
+                                    </h3>
+                                    <p className="mt-2 max-w-2xl leading-relaxed text-ink-soft dark:text-cream-soft">
+                                        {step.line}
+                                    </p>
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
+
                     <VisualFrame
                         title="Human and AI collaboration"
                         src="/visuals/human-ai.html"
@@ -322,322 +355,188 @@ export default function Landing({
                 label="The supply chain, end to end"
             />
 
-            {/* The chain, end to end — interactive journey */}
-            <section className="border-b border-line dark:border-line-dark">
+            {/* Our work — intelligence in practice. */}
+            <section
+                id="work"
+                className="border-b border-line dark:border-line-dark"
+            >
                 <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-                    <div className="max-w-3xl">
-                        <h2 className={VISUAL_HEADING}>
-                            The chain, end to end.
-                        </h2>
-                        <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                            <p>
-                                A supply chain is only as resilient as the
-                                relationships connecting it.
-                            </p>
-                            <p>
-                                We examine the full journey—from sourcing and
-                                manufacturing to transportation, distribution,
-                                and delivery—to understand where disruptions
-                                originate, how they spread, and where
-                                intervention matters most.
-                            </p>
-                            <p className="font-mono text-sm font-semibold tracking-wide text-ink dark:text-cream">
-                                Sourcing → Manufacturing → Transportation →
-                                Distribution → Delivery
-                            </p>
-                            <p>
-                                One disruption can affect an entire system.
-                                Understanding the connections makes it possible
-                                to see risks that individual organizations may
-                                overlook.
-                            </p>
-                        </div>
-                        <Link
-                            href={route('research.index')}
-                            className="mt-8 inline-flex items-center font-mono text-sm font-semibold text-sienna-deep transition hover:text-ink dark:text-sienna dark:hover:text-cream"
-                        >
-                            Explore Supply-Chain Research →
-                        </Link>
-                    </div>
+                    <h2 className={SECTION_HEADING}>
+                        Intelligence in practice.
+                    </h2>
+
                     <VisualFrame
                         title="The chain, end to end"
                         src="/visuals/chain-journey.html"
                         height={720}
                     />
+
+                    <div className="mt-14 border-t border-line dark:border-line-dark">
+                        <article className="border-b border-line py-10 dark:border-line-dark">
+                            <h3 className="font-display text-2xl font-bold text-ink dark:text-cream">
+                                Pearls — Pharmaceutical Intelligence
+                            </h3>
+                            <p className={`mt-3 max-w-3xl ${BODY_TEXT}`}>
+                                Evidence-based drug shortage intelligence that
+                                helps users distinguish documented shortage
+                                information from assumptions.
+                            </p>
+                            <p className="mt-4 font-mono text-xs uppercase tracking-widest text-ink-soft dark:text-cream-soft">
+                                Research · Data Intelligence · Healthcare
+                            </p>
+                            <a
+                                href="https://pearls.glenride.com"
+                                className="mt-5 inline-flex items-center font-mono text-sm font-semibold text-sienna-deep transition hover:text-ink dark:text-sienna dark:hover:text-cream"
+                            >
+                                Explore applications →
+                            </a>
+                            <VisualFrame
+                                title="Pharmaceutical data evaluation"
+                                src="/visuals/pharma-dashboard.html"
+                                height={800}
+                            />
+                        </article>
+
+                        <article className="border-b border-line py-10 dark:border-line-dark">
+                            <h3 className="font-display text-2xl font-bold text-ink dark:text-cream">
+                                ThinkTank OS — Research Infrastructure
+                            </h3>
+                            <p className={`mt-3 max-w-3xl ${BODY_TEXT}`}>
+                                Tools and systems designed to organize research,
+                                structure knowledge, and support analytical
+                                workflows.
+                            </p>
+                            <p className="mt-4 font-mono text-xs uppercase tracking-widest text-ink-soft dark:text-cream-soft">
+                                Research · Intelligence · AI
+                            </p>
+                            <a
+                                href="https://thinktank.glenride.com"
+                                className="mt-5 inline-flex items-center font-mono text-sm font-semibold text-sienna-deep transition hover:text-ink dark:text-sienna dark:hover:text-cream"
+                            >
+                                Explore applications →
+                            </a>
+                            <VisualFrame
+                                title="Applied AI and enterprise software"
+                                src="/visuals/applied-ai.html"
+                                height={900}
+                            />
+                        </article>
+
+                        <article className="py-10">
+                            <h3 className="font-display text-2xl font-bold text-ink dark:text-cream">
+                                The Progress Problem — Independent Inquiry
+                            </h3>
+                            <p className={`mt-3 max-w-3xl ${BODY_TEXT}`}>
+                                An intellectual publication examining the forces
+                                shaping human progress, technological
+                                development, and the systems that influence our
+                                lives.
+                            </p>
+                            <p className="mt-4 font-mono text-xs uppercase tracking-widest text-ink-soft dark:text-cream-soft">
+                                Publishing · Philosophy · Research
+                            </p>
+                            <a
+                                href="https://glenride.com/progress-problem"
+                                className="mt-5 inline-flex items-center font-mono text-sm font-semibold text-sienna-deep transition hover:text-ink dark:text-sienna dark:hover:text-cream"
+                            >
+                                Explore applications →
+                            </a>
+                        </article>
+                    </div>
                 </div>
             </section>
 
-            {/* Pharmaceutical intelligence — Pearls */}
-            <section className="border-b border-line dark:border-line-dark">
+            {/* Who we serve — better capabilities for people solving
+                important problems. */}
+            <section
+                id="serve"
+                className="border-b border-line dark:border-line-dark"
+            >
                 <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
                     <div className="max-w-3xl">
-                        <h2 className={VISUAL_HEADING}>
-                            Pharmaceutical intelligence. With sources
-                            attached.
+                        <h2 className={SECTION_HEADING}>
+                            Better capabilities for people solving important
+                            problems.
                         </h2>
-                        <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                            <p>
-                                Drug shortage information changes. Sources
-                                differ. Reporting dates matter.
-                            </p>
-                            <p>
-                                Glenride publishes a weekly U.S. drug shortage
-                                digest that brings together information from
-                                authoritative public sources, including the FDA
-                                and ASHP.
-                            </p>
-                            <p>
-                                Every reported figure is accompanied by its
-                                source and reporting date. Our goal is to make
-                                shortage information easier to examine,
-                                understand, and verify.
-                            </p>
-                            <p>
-                                <span className="font-semibold text-ink dark:text-cream">
-                                    Pearls — Shortage Signal.
-                                </span>{' '}
-                                A pharmaceutical intelligence service developed
-                                to make drug shortage information more
-                                accessible and accountable.
-                            </p>
-                            <p>
-                                ASHP 197 live bulletins. FDA 69 of 75. Nov
-                                23, 2026. Pearls, at{' '}
-                                <a
-                                    href="https://pearls.glenride.com"
-                                    className="font-semibold text-sienna-deep transition hover:text-ink dark:text-sienna dark:hover:text-cream"
-                                >
-                                    pearls.glenride.com
-                                </a>
-                                . Attestation GLR-AT-2026-6ZGY2J.
-                            </p>
-                        </div>
-                        <div className="mt-8 flex flex-wrap gap-4">
-                            <a
-                                href="https://pearls.glenride.com"
-                                className="rounded-full bg-sienna px-6 py-3 text-sm font-semibold text-ink transition hover:bg-sienna-deep hover:text-paper"
-                            >
-                                Explore Pearls
-                            </a>
-                            <Link
-                                href={route('drug-shortages.current')}
-                                className="rounded-full border border-line px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink dark:border-line-dark dark:text-cream dark:hover:border-cream"
-                            >
-                                Read the Latest Weekly Digest
-                            </Link>
-                        </div>
+                        <p className={`mt-6 ${BODY_TEXT}`}>
+                            We work with people and organizations that need to
+                            understand complex environments, develop new
+                            capabilities, or turn promising ideas into
+                            practical results.
+                        </p>
                     </div>
+
+                    <dl className="mt-12 border-t border-line dark:border-line-dark">
+                        {AUDIENCES.map((audience) => (
+                            <div
+                                key={audience.name}
+                                className="grid gap-2 border-b border-line py-7 dark:border-line-dark sm:grid-cols-3 sm:gap-8"
+                            >
+                                <dt className="font-display text-xl font-bold text-ink dark:text-cream">
+                                    {audience.name}
+                                </dt>
+                                <dd className="text-base leading-relaxed text-ink-soft dark:text-cream-soft sm:col-span-2">
+                                    {audience.line}
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
+
                     <VisualFrame
-                        title="Pharmaceutical data evaluation"
-                        src="/visuals/pharma-dashboard.html"
+                        title="Proof, not promises"
+                        src="/visuals/proof.html"
                         height={800}
                     />
                 </div>
             </section>
 
-            {/* Applied AI — working software, live */}
-            <section className="border-b border-line dark:border-line-dark">
+            {/* The institution — built around the possibilities of
+                progress. */}
+            <section
+                id="institution"
+                className="border-b border-line dark:border-line-dark"
+            >
                 <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
                     <div className="max-w-3xl">
-                        <h2 className={VISUAL_HEADING}>
-                            Applied AI and enterprise software.
+                        <h2 className={SECTION_HEADING}>
+                            An institution built around the possibilities of
+                            progress.
                         </h2>
-                        <p className="mt-6 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                            Working software, live.
+                        <p className={`mt-6 ${BODY_TEXT}`}>
+                            Glenride is more than an individual product or
+                            service. We are building an independent institution
+                            that brings together human intelligence, emerging
+                            technologies, and entrepreneurial initiative to
+                            address problems worth solving.
                         </p>
-                        <p className="mt-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                            ThinkTank OS is the route for scholars: submit
-                            your work, and Glenride attests the record and
-                            anchors it to the blockchain.
-                        </p>
-                    </div>
-                    <VisualFrame
-                        title="Applied AI and enterprise software"
-                        src="/visuals/applied-ai.html"
-                        height={900}
-                    />
-                </div>
-            </section>
-
-            {/* The proof layer — Built to be checked */}
-            <section className="border-b border-line bg-paper-deep dark:border-line-dark dark:bg-night-card">
-                <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-                    <div className="max-w-3xl">
-                        <h2 className="font-display text-3xl font-bold tracking-tight text-ink dark:text-cream sm:text-4xl">
-                            Built to be checked.
-                        </h2>
-                        <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                            <p>
-                                A claim is only as useful as the evidence
-                                supporting it.
-                            </p>
-                            <p>
-                                Glenride&apos;s attestation framework creates
-                                a public record connecting a claim to its
-                                supporting evidence, verifier, and timestamp.
-                            </p>
-                            <p>
-                                Each record is designed to make the work
-                                easier to inspect and challenge.
-                            </p>
-                        </div>
-                        <p className="mt-8 font-mono text-sm font-semibold uppercase tracking-widest text-ink dark:text-cream">
-                            The record identifies:
-                        </p>
-                        <ul className="mt-4 space-y-2 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                            <li>The claim being made.</li>
-                            <li>The evidence supporting it.</li>
-                            <li>The verification performed.</li>
-                            <li>The responsible verifier.</li>
-                            <li>The timestamp and record history.</li>
-                        </ul>
-                        <p className="mt-8 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                            Verification should not depend on taking our word
-                            for it.
-                        </p>
-                        <p className="mt-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                            <span className="font-semibold text-ink dark:text-cream">
-                                {attestationIssuedCount ?? attestationCount}{' '}
-                                attestations issued. {attestationCount} in force
-                                {attestationAnchoredCount !== null &&
-                                    `. ${attestationAnchoredCount} anchored`}
-                                .
-                            </span>{' '}
-                            Across{' '}
-                            <span className="font-semibold text-ink dark:text-cream">
-                                {publishedCount}{' '}
-                                {publishedCount === 1
-                                    ? 'published brief'
-                                    : 'published briefs'}
-                            </span>{' '}
-                            in the Vanguard Library.
-                        </p>
-                        <VisualFrame
-                            title="Proof, not promises"
-                            src="/visuals/proof.html"
-                            height={800}
-                        />
-                        <Link
-                            href={route('attestations.index')}
-                            className="mt-8 inline-flex items-center font-mono text-sm font-semibold text-sienna-deep transition hover:text-ink dark:text-sienna dark:hover:text-cream"
-                        >
-                            Browse the Public Attestation Registry →
-                        </Link>
-                    </div>
-                </div>
-            </section>
-
-            {/* From the Vanguard Library */}
-            <section className="border-b border-line dark:border-line-dark">
-                <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-                    <div className="flex flex-wrap items-end justify-between gap-4">
-                        <div>
-                            <h2 className="font-display text-3xl font-bold tracking-tight text-ink dark:text-cream sm:text-4xl">
-                                Research you can examine.
-                            </h2>
-                            <p className="mt-3 font-display text-xl font-bold text-ink dark:text-cream">
-                                The Vanguard Library
-                            </p>
-                        </div>
-                        <Link
-                            href={route('library.index')}
-                            className="font-mono text-sm font-semibold text-sienna-deep transition hover:text-ink dark:text-sienna dark:hover:text-cream"
-                        >
-                            All monographs →
-                        </Link>
+                        <details>
+                            <summary className={SUMMARY_CLS}>
+                                Continue reading
+                            </summary>
+                            <div className="mt-5 space-y-5">
+                                <p className={BODY_TEXT}>
+                                    Our ambition is to create an environment
+                                    where research informs innovation,
+                                    innovation produces practical applications,
+                                    and successful solutions create
+                                    opportunities for further discovery.
+                                </p>
+                                <p className={BODY_TEXT}>
+                                    We believe progress is a collective
+                                    endeavor. The greatest problems require
+                                    more than isolated expertise. They require
+                                    people, ideas, and capabilities working
+                                    together.
+                                </p>
+                            </div>
+                        </details>
                     </div>
 
-                    <div className="mt-6 max-w-3xl space-y-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                        <p>
-                            The Vanguard Library is Glenride&apos;s public
-                            research collection.
-                        </p>
-                        <p>
-                            It brings together original research, technical
-                            briefs, independent analysis, and computational
-                            replications.
-                        </p>
-                        <p>
-                            We publish not only conclusions, but also the
-                            supporting methodology, relevant evidence, and
-                            technical records wherever available.
-                        </p>
-                        <p>
-                            10 published briefs. Research across disciplines.
-                            Evidence open to examination.
-                        </p>
-                    </div>
                     <VisualFrame
                         title="Vanguard Library"
                         src="/visuals/library.html"
                         height={900}
                     />
-
-                    <div className="mt-10 border-t border-line dark:border-line-dark">
-                        {briefs.map((brief) => (
-                            <article
-                                key={brief.id}
-                                className="group border-b border-line py-8 dark:border-line-dark"
-                            >
-                                <div className="flex flex-wrap items-baseline justify-between gap-3">
-                                    <h3 className="max-w-3xl font-display text-2xl font-bold leading-snug text-ink transition group-hover:text-sienna-deep dark:text-cream dark:group-hover:text-sienna">
-                                        <Link href={route('briefs.show', brief.slug ?? brief.id)}>
-                                            {brief.title}
-                                        </Link>
-                                    </h3>
-                                    {formatDate(brief.published_at) && (
-                                        <span className="font-mono text-xs text-ink-soft dark:text-cream-soft">
-                                            {formatDate(brief.published_at)}
-                                        </span>
-                                    )}
-                                </div>
-                                {brief.abstract && (
-                                    <p className="mt-3 max-w-3xl leading-relaxed text-ink-soft dark:text-cream-soft">
-                                        {brief.abstract}
-                                    </p>
-                                )}
-                                {brief.attestation_public_id && (
-                                    <p className="mt-4 font-mono text-xs font-semibold text-sienna-deep dark:text-sienna">
-                                        Witnessed by Glenride · {brief.attestation_public_id}
-                                    </p>
-                                )}
-                            </article>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Innovation flywheel — from research to practical application */}
-            <section className="border-b border-line dark:border-line-dark">
-                <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-                    <div className="max-w-3xl">
-                        <h2 className={VISUAL_HEADING}>
-                            From research to practical application.
-                        </h2>
-                        <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                            <p>
-                                We believe important ideas should have the
-                                opportunity to become useful things.
-                            </p>
-                            <p>
-                                Glenride connects research with software
-                                development, experimentation, and venture
-                                creation. When an identified problem calls for
-                                a practical solution, we explore whether that
-                                solution can become a working product, service,
-                                or independent business.
-                            </p>
-                            <p className="font-mono text-sm font-semibold tracking-wide text-ink dark:text-cream">
-                                Research → Discovery → Development →
-                                Application → Evaluation
-                            </p>
-                            <p>
-                                The results of practical work can inform new
-                                research, while research can reveal
-                                opportunities for new products and ventures.
-                            </p>
-                        </div>
-                    </div>
                     <VisualFrame
                         title="Innovation flywheel"
                         src="/visuals/flywheel.html"
@@ -646,143 +545,80 @@ export default function Landing({
                 </div>
             </section>
 
-            {/* Closing */}
+            {/* Final call to action */}
             <section className="border-b border-line bg-ink dark:border-line-dark">
                 <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
                     <div className="max-w-3xl">
                         <h2 className="font-display text-3xl font-bold tracking-tight text-paper sm:text-4xl">
-                            Independent thinking. Verifiable work.
+                            What could we accomplish if we learned to put our
+                            collective intelligence to work?
                         </h2>
-                        <div className="mt-6 space-y-5 text-lg leading-relaxed text-paper/85">
-                            <p>
-                                Glenride exists to help close the distance
-                                between what humanity can do and what humanity
-                                can responsibly accomplish.
-                            </p>
-                            <p>
-                                We study critical systems, develop practical
-                                intelligence, and build tools that help people
-                                make better-informed decisions.
-                            </p>
-                            <p>
-                                We believe the greatest value of knowledge is
-                                realized when it can be put to work—and when
-                                the work can stand up to scrutiny.
-                            </p>
-                        </div>
+                        <p className="mt-6 text-lg leading-relaxed text-paper/85">
+                            We invite researchers, entrepreneurs,
+                            organizations, and forward-thinking individuals to
+                            explore what becomes possible when knowledge,
+                            technology, and human ingenuity work together.
+                        </p>
                         <p className="mt-8 font-display text-2xl font-bold text-sienna">
-                            Glenride. Built to be checked.
+                            Let&apos;s put intelligence to work.
                         </p>
                         <div className="mt-8 flex flex-wrap gap-4">
                             <Link
-                                href={route('research.index')}
+                                href={route('about')}
                                 className="rounded-full bg-sienna px-6 py-3 text-sm font-semibold text-ink transition hover:bg-sienna-deep hover:text-paper"
                             >
-                                Explore Our Work
-                            </Link>
-                            <Link
-                                href={route('library.index')}
-                                className="rounded-full border border-paper/60 px-6 py-3 text-sm font-semibold text-paper transition hover:border-paper hover:bg-paper/10"
-                            >
-                                Enter the Vanguard Library
+                                Discover Glenride
                             </Link>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* Doors */}
+            {/* Doors — the rest of the institution, one click away. */}
             <section>
-                <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-                    <h2 className="font-display text-3xl font-bold tracking-tight text-ink dark:text-cream sm:text-4xl">
-                        Go deeper
-                    </h2>
-                    <div className="mt-10 border-t border-line dark:border-line-dark">
+                <div className="mx-auto max-w-7xl px-6 py-14 lg:px-8">
+                    <nav
+                        className="flex flex-wrap gap-x-8 gap-y-3"
+                        aria-label="More from Glenride"
+                    >
                         <Link
                             href={route('essays.index')}
-                            className="group flex flex-wrap items-baseline justify-between gap-2 border-b border-line py-6 transition dark:border-line-dark"
+                            className="font-mono text-sm font-semibold text-sienna-deep transition hover:text-ink dark:text-sienna dark:hover:text-cream"
                         >
-                            <span className="font-display text-xl font-bold text-ink transition group-hover:text-sienna-deep dark:text-cream dark:group-hover:text-sienna">
-                                Essays
-                            </span>
-                            <span className="text-sm text-ink-soft dark:text-cream-soft">
-                                Long-form foundational writing
-                                {essayCount > 0
-                                    ? ` — ${essayCount} published`
-                                    : ''}{' '}
-                                →
-                            </span>
+                            Essays →
                         </Link>
                         <Link
                             href={route('standards.show')}
-                            className="group flex flex-wrap items-baseline justify-between gap-2 border-b border-line py-6 transition dark:border-line-dark"
+                            className="font-mono text-sm font-semibold text-sienna-deep transition hover:text-ink dark:text-sienna dark:hover:text-cream"
                         >
-                            <span className="font-display text-xl font-bold text-ink transition group-hover:text-sienna-deep dark:text-cream dark:group-hover:text-sienna">
-                                Standards
-                            </span>
-                            <span className="text-sm text-ink-soft dark:text-cream-soft">
-                                The standards Glenride works to →
-                            </span>
+                            Standards →
                         </Link>
                         <Link
                             href={route('store.index')}
-                            className="group flex flex-wrap items-baseline justify-between gap-2 border-b border-line py-6 transition dark:border-line-dark"
+                            className="font-mono text-sm font-semibold text-sienna-deep transition hover:text-ink dark:text-sienna dark:hover:text-cream"
                         >
-                            <span className="font-display text-xl font-bold text-ink transition group-hover:text-sienna-deep dark:text-cream dark:group-hover:text-sienna">
-                                Store
-                            </span>
-                            <span className="text-sm text-ink-soft dark:text-cream-soft">
-                                Commercial work and executive salons →
-                            </span>
+                            Store →
                         </Link>
                         <Link
                             href={route('research.index')}
-                            className="group flex flex-wrap items-baseline justify-between gap-2 border-b border-line py-6 transition dark:border-line-dark"
+                            className="font-mono text-sm font-semibold text-sienna-deep transition hover:text-ink dark:text-sienna dark:hover:text-cream"
                         >
-                            <span className="font-display text-xl font-bold text-ink transition group-hover:text-sienna-deep dark:text-cream dark:group-hover:text-sienna">
-                                Research
-                            </span>
-                            <span className="text-sm text-ink-soft dark:text-cream-soft">
-                                Original statistics from Glenride&apos;s own data →
-                            </span>
+                            Research →
                         </Link>
-                        <div className="border-b border-line py-6 dark:border-line-dark">
-                            <p className="font-display text-xl font-bold text-ink dark:text-cream">
-                                What you can check before you reach out
-                            </p>
-                            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink-soft dark:text-cream-soft">
-                                <li>Published daily — The Dispatch.</li>
-                                <li>
-                                    Every Monday — a public weekly U.S. drug
-                                    shortage digest, from FDA and ASHP data:
-                                    ASHP 197 live bulletins, FDA 69 of 75, Nov
-                                    23, 2026.
-                                </li>
-                                <li>
-                                    Attested — every record in the public registry
-                                    carries its evidence, verifier, and timestamp.{' '}
-                                    <Link
-                                        href={route('attestations.index')}
-                                        className="font-semibold text-sienna-deep transition hover:text-ink dark:text-sienna dark:hover:text-cream"
-                                    >
-                                        Browse the registry →
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
+                        <Link
+                            href={route('attestations.index')}
+                            className="font-mono text-sm font-semibold text-sienna-deep transition hover:text-ink dark:text-sienna dark:hover:text-cream"
+                        >
+                            Attestations →
+                        </Link>
                         <a
                             id="contact"
                             href="mailto:dvaughn@glenride.com"
-                            className="group flex flex-wrap items-baseline justify-between gap-2 border-b border-line py-6 transition dark:border-line-dark"
+                            className="font-mono text-sm font-semibold text-sienna-deep transition hover:text-ink dark:text-sienna dark:hover:text-cream"
                         >
-                            <span className="font-display text-xl font-bold text-ink transition group-hover:text-sienna-deep dark:text-cream dark:group-hover:text-sienna">
-                                Contact
-                            </span>
-                            <span className="text-sm text-ink-soft dark:text-cream-soft">
-                                dvaughn@glenride.com →
-                            </span>
+                            Contact — dvaughn@glenride.com →
                         </a>
-                    </div>
+                    </nav>
                 </div>
             </section>
 

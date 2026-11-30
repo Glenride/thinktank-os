@@ -21,7 +21,7 @@ return [
     'name' => 'Glenride',
     'full_name' => 'Glenride — Independent, AI-Native Think Tank',
     'url' => env('SITE_URL', 'https://glenride.com'),
-    'description' => 'Glenride is an independent, AI-native think tank. We find where critical systems break before the break becomes harm — and we publish a record anyone can check. We study supply chains, pharmaceutical data, and the software systems modern life quietly depends on.',
+    'description' => 'Glenride is an independent research and innovation institution. We close the gap between knowledge and application, technological capability and practical results, and human potential and meaningful progress.',
     'tagline' => 'Find where critical systems break before the break becomes harm, publish a checkable record, and carry strong findings to the people who write the rules.',
     'founder' => "D'Vaughn House",
     'founder_title' => 'Independent AI Orchestrator',

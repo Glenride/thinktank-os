@@ -1,6 +1,6 @@
 # How Glenride Works
 
-Glenride is an independent, AI-native think tank. We research supply chain vulnerabilities, pharmaceutical data, and enterprise software systems — and we publish what we find.
+Glenride is an independent research and innovation institution. We close the gap between knowledge and application, technological capability and practical results, and human potential and meaningful progress. We research supply chain vulnerabilities, pharmaceutical data, and enterprise software systems — and we publish what we find.
 
 I hate that most supply-chain failures feel like surprises, and I wish there was one place that just told me what is breaking, what is in shortage, and what changed this week — with the source and the date on every number, so I can check it myself. That is what Glenride is for. Every Monday we publish a weekly U.S. drug shortage digest — current drug shortages, what resolved, and why — from FDA and ASHP data, including where the FDA and ASHP drug shortage lists disagree.
 

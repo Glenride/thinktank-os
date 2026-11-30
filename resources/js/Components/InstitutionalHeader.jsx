@@ -9,11 +9,17 @@ export default function InstitutionalHeader({
     auth: authProp,
     active = 'library',
     subtitle = 'Vanguard Policy Monographs',
+    navVariant = 'standard',
 }) {
     const { props } = usePage();
     const auth = authProp ?? props?.auth;
     const [showingMobileMenu, setShowingMobileMenu] = useState(false);
     const moreActive = active === 'thesis' || active === 'attestations';
+    // Institutional nav (homepage only, Nov 29, 2026): Home / Research /
+    // Intelligence / Technology / Ventures / About, with the existing
+    // surfaces preserved under More. Every other page renders the
+    // standard nav exactly as before.
+    const institutional = navVariant === 'institutional';
 
     const linkCls = (isActive) =>
         isActive
@@ -43,18 +49,52 @@ export default function InstitutionalHeader({
                 </div>
 
                 <nav className="hidden md:flex items-center space-x-8 text-sm font-medium" aria-label="Institutional">
-                    <Link
-                        href={route('library.index')}
-                        className={linkCls(active === 'library')}
-                    >
-                        Vanguard Library
-                    </Link>
-                    <Link
-                        href={route('essays.index')}
-                        className={linkCls(active === 'essays')}
-                    >
-                        Essays
-                    </Link>
+                    {institutional ? (
+                        <>
+                            <Link
+                                href={route('home')}
+                                className={linkCls(active === 'home')}
+                            >
+                                Home
+                            </Link>
+                            <Link
+                                href={route('research.index')}
+                                className={linkCls(active === 'research')}
+                            >
+                                Research
+                            </Link>
+                            <a href="#work" className={linkCls(false)}>
+                                Intelligence
+                            </a>
+                            <a href="#approach" className={linkCls(false)}>
+                                Technology
+                            </a>
+                            <a href="#work" className={linkCls(false)}>
+                                Ventures
+                            </a>
+                            <Link
+                                href={route('about')}
+                                className={linkCls(active === 'about')}
+                            >
+                                About
+                            </Link>
+                        </>
+                    ) : (
+                        <>
+                            <Link
+                                href={route('library.index')}
+                                className={linkCls(active === 'library')}
+                            >
+                                Vanguard Library
+                            </Link>
+                            <Link
+                                href={route('essays.index')}
+                                className={linkCls(active === 'essays')}
+                            >
+                                Essays
+                            </Link>
+                        </>
+                    )}
                     <Dropdown>
                         <Dropdown.Trigger>
                             <button
@@ -79,6 +119,16 @@ export default function InstitutionalHeader({
                             </button>
                         </Dropdown.Trigger>
                         <Dropdown.Content>
+                            {institutional && (
+                                <>
+                                    <Dropdown.Link href={route('library.index')}>
+                                        Vanguard Library
+                                    </Dropdown.Link>
+                                    <Dropdown.Link href={route('essays.index')}>
+                                        Essays
+                                    </Dropdown.Link>
+                                </>
+                            )}
                             <Dropdown.Link href={route('thesis.index')}>
                                 Institutional Thesis
                             </Dropdown.Link>
@@ -157,6 +207,28 @@ export default function InstitutionalHeader({
 
             {showingMobileMenu && (
                 <nav className="border-t border-line bg-paper px-2 py-2 md:hidden dark:border-line-dark dark:bg-night" aria-label="Mobile">
+                    {institutional && (
+                        <>
+                            <ResponsiveNavLink href={route('home')} active={active === 'home'}>
+                                Home
+                            </ResponsiveNavLink>
+                            <ResponsiveNavLink href={route('research.index')} active={active === 'research'}>
+                                Research
+                            </ResponsiveNavLink>
+                            <a href="#work" className={mobileLinkCls}>
+                                Intelligence
+                            </a>
+                            <a href="#approach" className={mobileLinkCls}>
+                                Technology
+                            </a>
+                            <a href="#work" className={mobileLinkCls}>
+                                Ventures
+                            </a>
+                            <ResponsiveNavLink href={route('about')} active={active === 'about'}>
+                                About
+                            </ResponsiveNavLink>
+                        </>
+                    )}
                     <ResponsiveNavLink href={route('library.index')} active={active === 'library'}>
                         Vanguard Library
                     </ResponsiveNavLink>

@@ -234,8 +234,11 @@ export default function AshpVsFda({ auth }) {
                     shortage listing is not a pharmacy-stock check, and
                     nothing here is clinical guidance. If a drug you need is
                     in shortage, talk to your pharmacist or clinician.
-                    Glenride is an independent, AI-native think tank. AI
-                    prepares. Humans decide.
+                    Glenride is an independent research and innovation
+                    institution. We close the gap between knowledge and
+                    application, technological capability and practical
+                    results, and human potential and meaningful progress.
+                    AI prepares. Humans decide.
                 </p>
 
                 <div className="mt-10 flex justify-between border-t border-line pt-6 dark:border-line-dark">

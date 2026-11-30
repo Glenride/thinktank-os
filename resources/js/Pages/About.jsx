@@ -2,10 +2,20 @@ import InstitutionalHeader from '@/Components/InstitutionalHeader';
 import SiteFooter from '@/Components/SiteFooter';
 import { Head, Link } from '@inertiajs/react';
 
+const SUMMARY_CLS =
+    'mt-14 flex cursor-pointer items-baseline justify-between gap-4 font-display text-2xl font-bold text-ink dark:text-cream [&::-webkit-details-marker]:hidden';
+
+const BODY_CLS = 'leading-relaxed text-ink-soft dark:text-cream-soft';
+
 export default function About({ auth }) {
     return (
         <div className="min-h-screen bg-paper text-ink dark:bg-night dark:text-cream font-serif selection:bg-sienna selection:text-ink">
-            <Head title="About" />
+            <Head title="About">
+                <meta
+                    name="description"
+                    content="Glenride is an independent research and innovation institution. We close the gap between knowledge and application, technological capability and practical results, and human potential and meaningful progress."
+                />
+            </Head>
             <InstitutionalHeader auth={auth} active="about" subtitle="About Glenride" />
 
             <main className="mx-auto max-w-3xl px-6 py-16 sm:py-20 lg:px-8">
@@ -14,23 +24,156 @@ export default function About({ auth }) {
                 </h1>
 
                 <p className="mt-6 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                    Glenride is an independent, AI-native think tank. We find
-                    where critical systems break before the break becomes harm
-                    — and we publish a record anyone can check.
+                    Glenride is an independent research and innovation
+                    institution. We close the gap between knowledge and
+                    application, technological capability and practical
+                    results, and human potential and meaningful progress.
                 </p>
                 <p className="mt-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                    We study supply chains, pharmaceutical data, and the
-                    software systems modern life quietly depends on. We
-                    measure what others guess at, we show our sources, and we
-                    sign our work. When a finding is strong enough to change a
-                    rule, we carry it to the people who write the rules. When
-                    an answer can become a tool, we build the tool. Our money
-                    comes from our work, so our conclusions answer to evidence,
-                    not to a sponsor.
+                    We bring together research, artificial intelligence, and
+                    engineering to investigate complex problems and develop
+                    practical solutions. We help businesses and institutions
+                    make better decisions, researchers and professionals
+                    translate knowledge into application, and entrepreneurs and
+                    innovators turn promising ideas into viable products and
+                    ventures.
+                </p>
+                <p className="mt-5 font-display text-xl font-bold text-sienna-deep dark:text-sienna">
+                    Pioneering Human and AI Synergy for the Greatest Good.
                 </p>
                 <p className="mt-5 font-mono text-sm text-ink-soft dark:text-cream-soft">
                     — D&apos;Vaughn House, Founder
                 </p>
+
+                <details>
+                    <summary className={SUMMARY_CLS}>
+                        Why Glenride Exists
+                    </summary>
+                    <div className="mt-4 space-y-4">
+                        <p className={BODY_CLS}>
+                            Glenride is an independent research and innovation
+                            institution dedicated to closing the gap between
+                            knowledge and application, technological capability
+                            and practical results, and human potential and
+                            meaningful progress.
+                        </p>
+                        <p className={BODY_CLS}>
+                            We bring together independent research, critical
+                            analysis, artificial intelligence, data
+                            intelligence, and engineering to investigate complex
+                            problems and develop practical solutions.
+                        </p>
+                        <p className={BODY_CLS}>
+                            We help businesses and institutions make better
+                            decisions, researchers and professionals translate
+                            knowledge into application, and entrepreneurs and
+                            innovators turn promising ideas into viable products
+                            and ventures.
+                        </p>
+                        <p className={BODY_CLS}>
+                            Our work encompasses investigating problems,
+                            verifying information, developing intelligence
+                            systems, engineering new technologies, and building
+                            solutions that address unmet needs.
+                        </p>
+                        <p className={BODY_CLS}>
+                            We don&apos;t simply study problems or recommend
+                            what others should build. We develop the
+                            intellectual, technical, and operational
+                            capabilities to help make solutions possible.
+                        </p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary className={SUMMARY_CLS}>How We Work</summary>
+                    <div className="mt-4 space-y-4">
+                        <p className={BODY_CLS}>
+                            Our approach connects five essential capabilities:
+                        </p>
+                        <ul className="space-y-3">
+                            <li className={BODY_CLS}>
+                                <strong className="text-ink dark:text-cream">
+                                    Research:
+                                </strong>{' '}
+                                Investigating complex problems, examining
+                                evidence, and challenging assumptions.
+                            </li>
+                            <li className={BODY_CLS}>
+                                <strong className="text-ink dark:text-cream">
+                                    Intelligence:
+                                </strong>{' '}
+                                Transforming fragmented information into
+                                reliable, actionable knowledge.
+                            </li>
+                            <li className={BODY_CLS}>
+                                <strong className="text-ink dark:text-cream">
+                                    Technology:
+                                </strong>{' '}
+                                Developing artificial intelligence, software,
+                                and digital infrastructure that expand human
+                                capabilities.
+                            </li>
+                            <li className={BODY_CLS}>
+                                <strong className="text-ink dark:text-cream">
+                                    Innovation:
+                                </strong>{' '}
+                                Identifying opportunities and creating products,
+                                services, and new ventures.
+                            </li>
+                            <li className={BODY_CLS}>
+                                <strong className="text-ink dark:text-cream">
+                                    Implementation:
+                                </strong>{' '}
+                                Putting ideas into practice, testing solutions,
+                                measuring results, and continuously improving
+                                them.
+                            </li>
+                        </ul>
+                        <p className={BODY_CLS}>
+                            Together, these capabilities create a continuous
+                            process of discovery, understanding, development,
+                            and application.
+                        </p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary className={SUMMARY_CLS}>Our Vision</summary>
+                    <div className="mt-4 space-y-4">
+                        <p className={BODY_CLS}>
+                            We believe some of humanity&apos;s greatest
+                            opportunities for progress exist in the space
+                            between what we know, what we can do, and what we
+                            have yet to accomplish.
+                        </p>
+                        <p className={BODY_CLS}>
+                            The next great advances will not come from
+                            technology alone, but from our ability to combine
+                            human intelligence, scientific inquiry,
+                            technological innovation, and purposeful action.
+                        </p>
+                        <p className={BODY_CLS}>
+                            Glenride exists to help make that possible.
+                        </p>
+                        <p className={BODY_CLS}>
+                            We are building an institution where ideas become
+                            investigations, investigations become intelligence,
+                            intelligence informs innovation, and innovation
+                            becomes practical progress.
+                        </p>
+                        <p className="font-semibold text-ink dark:text-cream">
+                            Our ambition is not simply to create more technology
+                            or produce more information. It is to put human and
+                            technological capabilities to work solving problems
+                            that matter.
+                        </p>
+                        <p className={BODY_CLS}>
+                            Glenride. Pioneering Human and AI Synergy for the
+                            Greatest Good.
+                        </p>
+                    </div>
+                </details>
 
                 <h2 className="mt-14 font-display text-2xl font-bold text-ink dark:text-cream">
                     Who runs it
