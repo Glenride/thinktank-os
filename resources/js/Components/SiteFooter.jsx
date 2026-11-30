@@ -15,9 +15,15 @@ export default function SiteFooter() {
         <footer className="border-t border-line-dark bg-night text-cream-soft">
             <div className="mx-auto max-w-7xl px-6 lg:px-8 py-10">
                 <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="font-display text-sm font-bold tracking-tight text-cream">
-                        D&rsquo;Vaughn House
-                    </p>
+                    <div>
+                        <p className="font-display text-sm font-bold tracking-tight text-cream">
+                            Glenride
+                        </p>
+                        <p className="mt-1 text-xs text-cream-soft">
+                            Pioneering Human and AI Synergy for the Greatest
+                            Good.
+                        </p>
+                    </div>
                     <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer">
                         {legal.map((item) => (
                             <a
@@ -32,10 +38,10 @@ export default function SiteFooter() {
                 </div>
                 <div className="mt-6 flex flex-col gap-4 border-t border-line-dark pt-6 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-xs text-cream-soft">
-                        © 2026 D&rsquo;Vaughn House. All rights reserved.
+                        © 2026 Glenride. All rights reserved.
                     </p>
                     <p className="text-xs text-cream-soft">
-                        A Glenride project. Built independent.
+                        An independent research and innovation institution.
                     </p>
                 </div>
                 <p className="mt-4 text-[11px] leading-relaxed text-cream-soft">
