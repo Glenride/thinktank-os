@@ -169,19 +169,14 @@ export default function Landing({ auth }) {
                     className="absolute inset-0 h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-ink/65" />
-                <div className="relative mx-auto max-w-7xl px-6 py-28 lg:px-8 lg:py-36">
-                    <h1 className="max-w-3xl font-display text-5xl font-bold leading-tight tracking-tight text-paper sm:text-6xl">
+                <div className="relative mx-auto max-w-7xl px-6 py-16 sm:py-24 lg:px-8 lg:py-32">
+                    <h1 className="max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight text-paper sm:text-6xl">
                         Putting Intelligence to Work.
                     </h1>
-                    <p className="mt-6 max-w-2xl text-xl leading-relaxed text-paper/90">
-                        Glenride brings together research, artificial
-                        intelligence, and engineering to solve complex problems
-                        and develop practical solutions.
-                    </p>
-                    <p className="mt-8 font-display text-2xl font-bold text-sienna">
+                    <p className="mt-5 max-w-2xl text-base font-medium text-paper/85 sm:text-lg">
                         Pioneering Human and AI Synergy for the Greatest Good.
                     </p>
-                    <div className="mt-10 flex flex-wrap gap-4">
+                    <div className="mt-8 flex flex-wrap gap-4">
                         <a
                             href="#work"
                             className="rounded-full bg-sienna px-6 py-3 text-sm font-semibold text-ink transition hover:bg-sienna-deep hover:text-paper"
@@ -517,6 +512,11 @@ export default function Landing({ auth }) {
                             progress.
                         </h2>
                         <div className="mt-10 space-y-6">
+                            <p className="font-display text-xl font-bold leading-snug text-ink dark:text-cream">
+                                Glenride brings together research, artificial
+                                intelligence, and engineering to solve complex
+                                problems and develop practical solutions.
+                            </p>
                             <p className="font-display text-xl font-bold leading-snug text-ink dark:text-cream">
                                 Glenride is more than an individual product or
                                 service.
