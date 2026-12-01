@@ -126,7 +126,7 @@ class LlmSynthesisService
             'max_tokens' => 4096,
             'system' => $this->buildSystemPrompt(),
             'messages' => [
-                ['role' => 'user', 'content' => $this->buildUserPrompt($manuscript, $rawContent)],
+                ['role' => 'user', 'content' => $this->buildFrontierUserPrompt($manuscript, $rawContent)],
             ],
         ]);
 
@@ -160,7 +160,7 @@ class LlmSynthesisService
                 'model' => $model,
                 'messages' => [
                     ['role' => 'system', 'content' => $this->buildSystemPrompt()],
-                    ['role' => 'user', 'content' => $this->buildUserPrompt($manuscript, $rawContent)],
+                    ['role' => 'user', 'content' => $this->buildFrontierUserPrompt($manuscript, $rawContent)],
                 ],
                 'temperature' => 0.3,
             ]);
@@ -260,5 +260,203 @@ Abstract: {$manuscript->abstract}
 Manuscript Content / Excerpt:
 {$excerpt}
 PROMPT;
+    }
+
+    /**
+     * Build the frontier-driver user prompt. When ScaleDown is configured, run
+     * the tuned extract + summarize pre-steps first and ground the brief in
+     * their output instead of the raw excerpt (see scaledown-report.md and
+     * scaledown-eval/optimization-report.md). Any pre-step failure falls back
+     * to the full-text prompt; synthesis never fails because a pre-step did.
+     */
+    protected function buildFrontierUserPrompt(Manuscript $manuscript, string $rawContent): string
+    {
+        if (! $this->scaledownConfigured()) {
+            return $this->buildUserPrompt($manuscript, $rawContent);
+        }
+
+        $input = $this->buildPreStepInput($manuscript, $rawContent);
+        $extracts = $this->scaledownExtract($input);
+        $summary = $this->scaledownSummarize($input);
+
+        if ($extracts === null && $summary === null) {
+            return $this->buildUserPrompt($manuscript, $rawContent);
+        }
+
+        $author = $manuscript->user?->name ?? 'Institutional Fellow';
+        $sections = [];
+
+        if (! empty($extracts['problem_statement'])) {
+            $sections[] = "Problem (verbatim from manuscript):\n".$extracts['problem_statement'];
+        }
+        if (! empty($extracts['key_findings'])) {
+            $sections[] = "Key Findings (verbatim):\n- ".implode("\n- ", $extracts['key_findings']);
+        }
+        if (! empty($extracts['figures'])) {
+            $sections[] = "Figures (verbatim):\n- ".implode("\n- ", $extracts['figures']);
+        }
+        if (! empty($extracts['entities'])) {
+            $sections[] = 'Named Entities: '.implode(', ', $extracts['entities']);
+        }
+        if (! empty($summary)) {
+            $sections[] = "Working Summary:\n".$summary;
+        }
+
+        $grounded = implode("\n\n", $sections);
+
+        return <<<PROMPT
+Please distill the following research manuscript into an institutional Vanguard Policy Brief.
+Work from the grounded extracts and working summary below (extracted verbatim from the manuscript). Do not invent findings, figures, or entities beyond them.
+
+Document ID: {$manuscript->id}
+Title: {$manuscript->title}
+Author: {$author}
+Abstract: {$manuscript->abstract}
+
+{$grounded}
+PROMPT;
+    }
+
+    /**
+     * Whether the ScaleDown pre-steps should run: explicitly enabled and a key
+     * is configured. Without a key the service behaves exactly as before.
+     */
+    protected function scaledownConfigured(): bool
+    {
+        return (bool) Config::get('services.contextforge.scaledown_enabled', true)
+            && ! empty(Config::get('services.contextforge.scaledown_api_key'));
+    }
+
+    /**
+     * Input text for the ScaleDown pre-steps: metadata plus the same excerpt
+     * the frontier prompt would otherwise carry.
+     */
+    protected function buildPreStepInput(Manuscript $manuscript, string $rawContent): string
+    {
+        $excerpt = mb_substr($rawContent, 0, 15000);
+
+        return "Title: {$manuscript->title}\n\nAbstract: {$manuscript->abstract}\n\nManuscript Content / Excerpt:\n{$excerpt}";
+    }
+
+    /**
+     * ScaleDown extract pre-step (tuned schema, 2026-12-01): verbatim spans
+     * for findings, entities, figures, and the problem statement. Returns
+     * null on any failure. Recommendations are intentionally not extracted;
+     * the frontier step generates them.
+     */
+    protected function scaledownExtract(string $text): ?array
+    {
+        $schema = [
+            'type' => 'object',
+            'properties' => [
+                'key_findings' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                    'finding' => ['type' => 'string', 'description' => "One empirical finding or result the text states, in the text's own terms"],
+                ]]],
+                'entities' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                    'entity' => ['type' => 'string', 'description' => 'One named entity in the text: an organization, system, contract, person, or place, by its exact name'],
+                ]]],
+                'figures' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                    'figure' => ['type' => 'string', 'description' => 'One quantitative claim in the text: a number, ratio, percentage, or price, with its context'],
+                ]]],
+                'problem_statement' => ['type' => 'string', 'description' => "The problem the manuscript addresses, in the text's own words"],
+            ],
+        ];
+
+        $content = $this->scaledownChat('extract', [
+            ['role' => 'user', 'content' => $text],
+        ], [
+            'response_format' => [
+                'type' => 'json_schema',
+                'json_schema' => ['name' => 'manuscript_fields', 'schema' => $schema],
+            ],
+        ]);
+
+        if ($content === null) {
+            return null;
+        }
+
+        $parsed = json_decode($content, true);
+        $result = is_array($parsed) ? ($parsed['structured_result'] ?? null) : null;
+        if (! is_array($result)) {
+            Log::warning('ContextForge: ScaleDown extract returned no structured_result.');
+
+            return null;
+        }
+
+        $strings = function (string $field, string $key) use ($result): array {
+            $values = [];
+            foreach ($result[$field] ?? [] as $item) {
+                if (is_array($item) && ! empty($item[$key])) {
+                    $values[] = (string) $item[$key];
+                }
+            }
+
+            return $values;
+        };
+
+        return [
+            'key_findings' => $strings('key_findings', 'finding'),
+            'entities' => $strings('entities', 'entity'),
+            'figures' => $strings('figures', 'figure'),
+            'problem_statement' => isset($result['problem_statement']) ? (string) $result['problem_statement'] : '',
+        ];
+    }
+
+    /**
+     * ScaleDown summarize pre-step (tuned instruction, 2026-12-01): a short
+     * working summary for the frontier brief step. Returns null on failure.
+     */
+    protected function scaledownSummarize(string $text): ?string
+    {
+        $content = $this->scaledownChat('summarize', [
+            ['role' => 'system', 'content' => 'Summarize this research manuscript for an executive policy brief. Focus on the problem, the key findings, and any recommendations. Plain language, no jargon. Maximum 250 words.'],
+            ['role' => 'user', 'content' => $text],
+        ], ['max_tokens' => 600]);
+
+        return $content !== null && trim($content) !== '' ? trim($content) : null;
+    }
+
+    /**
+     * POST to the ScaleDown chat-completions endpoint and return the message
+     * content string. Retries transient statuses (429/502/503); returns null
+     * on any failure so callers can fall back. The API key is read from
+     * config (environment) and never logged.
+     */
+    protected function scaledownChat(string $model, array $messages, array $extra = []): ?string
+    {
+        $apiKey = Config::get('services.contextforge.scaledown_api_key');
+        $baseUrl = rtrim(Config::get('services.contextforge.scaledown_base_url', 'https://api.scaledown.ai'), '/');
+        $timeout = (int) Config::get('services.contextforge.timeout', 120);
+
+        for ($attempt = 0; $attempt < 3; $attempt++) {
+            try {
+                $response = Http::withHeaders(['x-api-key' => $apiKey])
+                    ->timeout($timeout)
+                    ->post("{$baseUrl}/v1/chat/completions", array_merge([
+                        'model' => $model,
+                        'messages' => $messages,
+                    ], $extra));
+            } catch (Throwable $e) {
+                Log::warning("ContextForge: ScaleDown {$model} request failed: {$e->getMessage()}");
+
+                return null;
+            }
+
+            if ($response->successful()) {
+                $content = $response->json('choices.0.message.content');
+
+                return is_string($content) ? $content : null;
+            }
+
+            if (! in_array($response->status(), [429, 502, 503], true) || $attempt === 2) {
+                Log::warning("ContextForge: ScaleDown {$model} returned status {$response->status()}.");
+
+                return null;
+            }
+
+            usleep((int) ((2 ** $attempt) * 1000000));
+        }
+
+        return null;
     }
 }

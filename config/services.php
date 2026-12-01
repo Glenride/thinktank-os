@@ -47,6 +47,12 @@ return [
         'openai_base_url' => env('OPENAI_BASE_URL', 'https://api.openai.com/v1'),
         'openai_model' => env('OPENAI_MODEL', 'gpt-4o'),
         'timeout' => (int) env('CONTEXTFORGE_LLM_TIMEOUT', 120),
+        // ScaleDown pre-steps (extract + summarize) run before the frontier
+        // drivers (anthropic/openai) when a key is configured. See
+        // scaledown-report.md and scaledown-eval/optimization-report.md.
+        'scaledown_api_key' => env('SCALEDOWN_API_KEY'),
+        'scaledown_base_url' => env('SCALEDOWN_BASE_URL', 'https://api.scaledown.ai'),
+        'scaledown_enabled' => env('CONTEXTFORGE_SCALEDOWN_ENABLED', true),
     ],
 
     'stripe' => [

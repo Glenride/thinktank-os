@@ -134,4 +134,124 @@ class LlmSynthesisServiceTest extends TestCase
 
         $this->assertStringContainsString('Synthesized locally via LM Studio', $brief);
     }
+
+    public function test_openai_driver_uses_scaledown_extracts_when_configured(): void
+    {
+        Config::set('services.contextforge.driver', 'openai');
+        Config::set('services.contextforge.openai_api_key', 'test-openai-key');
+        Config::set('services.contextforge.openai_model', 'gpt-4o');
+        Config::set('services.contextforge.scaledown_api_key', 'test-scaledown-key');
+        Config::set('services.contextforge.scaledown_base_url', 'https://api.scaledown.ai');
+
+        Http::fake(function ($request) {
+            if (str_contains($request->url(), 'api.scaledown.ai')) {
+                if ($request['model'] === 'extract') {
+                    return Http::response([
+                        'choices' => [[
+                            'message' => [
+                                'content' => json_encode([
+                                    'entities' => [],
+                                    'structured_result' => [
+                                        'key_findings' => [['finding' => 'Microgrid islands cut outage minutes by 40 percent.']],
+                                        'entities' => [['entity' => 'Regional Energy Authority']],
+                                        'figures' => [['figure' => '40 percent fewer outage minutes']],
+                                        'problem_statement' => 'Regional grids fail during peak demand events.',
+                                    ],
+                                ]),
+                            ],
+                        ]],
+                    ], 200);
+                }
+
+                return Http::response([
+                    'choices' => [[
+                        'message' => ['content' => 'Working summary of the microgrid manuscript.'],
+                    ]],
+                ], 200);
+            }
+
+            return Http::response([
+                'choices' => [[
+                    'message' => [
+                        'content' => "# VANGUARD POLICY BRIEF\n\nSynthesized from ScaleDown extracts.",
+                    ],
+                ]],
+            ], 200);
+        });
+
+        $user = User::factory()->create();
+        $manuscript = $user->manuscripts()->create([
+            'title' => 'Decentralized Microgrid Architectures',
+            'abstract' => 'Analysis of regional energy distribution resilience.',
+            'raw_file_path' => 'test.pdf',
+            'compliance_ethics_verified' => true,
+            'compliance_transparency_verified' => true,
+            'compliance_citations_verified' => true,
+            'status' => 'submitted',
+        ]);
+
+        $service = app(LlmSynthesisService::class);
+        $brief = $service->synthesize($manuscript, 'Raw manuscript text detailing microgrid topology.');
+
+        $this->assertStringContainsString('Synthesized from ScaleDown extracts', $brief);
+
+        // The frontier prompt must carry the grounded extracts, not the raw excerpt.
+        Http::assertSent(function ($request) {
+            if (! str_contains($request->url(), 'api.openai.com')) {
+                return false;
+            }
+            $prompt = $request['messages'][1]['content'] ?? '';
+
+            return str_contains($prompt, 'Microgrid islands cut outage minutes by 40 percent.')
+                && str_contains($prompt, 'Working summary of the microgrid manuscript.')
+                && ! str_contains($prompt, 'Manuscript Content / Excerpt:');
+        });
+    }
+
+    public function test_scaledown_failure_falls_back_to_full_text_prompt(): void
+    {
+        Config::set('services.contextforge.driver', 'openai');
+        Config::set('services.contextforge.openai_api_key', 'test-openai-key');
+        Config::set('services.contextforge.scaledown_api_key', 'test-scaledown-key');
+        Config::set('services.contextforge.scaledown_base_url', 'https://api.scaledown.ai');
+
+        Http::fake(function ($request) {
+            if (str_contains($request->url(), 'api.scaledown.ai')) {
+                return Http::response(['error' => 'ScaleDown unavailable'], 500);
+            }
+
+            return Http::response([
+                'choices' => [[
+                    'message' => [
+                        'content' => "# VANGUARD POLICY BRIEF\n\nSynthesized via full-text fallback.",
+                    ],
+                ]],
+            ], 200);
+        });
+
+        $user = User::factory()->create();
+        $manuscript = $user->manuscripts()->create([
+            'title' => 'Supply Chain Diagnostics',
+            'raw_file_path' => 'test.pdf',
+            'compliance_ethics_verified' => true,
+            'compliance_transparency_verified' => true,
+            'compliance_citations_verified' => true,
+            'status' => 'submitted',
+        ]);
+
+        $service = app(LlmSynthesisService::class);
+        $brief = $service->synthesize($manuscript, 'Raw excerpt about supply chain diagnostics.');
+
+        $this->assertStringContainsString('Synthesized via full-text fallback', $brief);
+
+        // With ScaleDown down, the frontier prompt keeps the raw excerpt.
+        Http::assertSent(function ($request) {
+            if (! str_contains($request->url(), 'api.openai.com')) {
+                return false;
+            }
+            $prompt = $request['messages'][1]['content'] ?? '';
+
+            return str_contains($prompt, 'Raw excerpt about supply chain diagnostics.');
+        });
+    }
 }
