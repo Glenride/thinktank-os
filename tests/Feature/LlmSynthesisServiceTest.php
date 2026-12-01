@@ -195,6 +195,13 @@ class LlmSynthesisServiceTest extends TestCase
 
         $this->assertStringContainsString('Synthesized from ScaleDown extracts', $brief);
 
+        foreach (Http::recorded() as [$req, $resp]) {
+            fwrite(STDERR, "\nRECORDED: ".$req->url()." model=".($req->data()['model'] ?? '?')." status=".$resp->status());
+            if (str_contains($req->url(), 'api.openai.com')) {
+                fwrite(STDERR, "\nPROMPT: ".substr($req->data()['messages'][1]['content'] ?? '', 0, 400));
+            }
+        }
+
         // The frontier prompt must carry the grounded extracts, not the raw excerpt.
         Http::assertSent(function ($request) {
             if (! str_contains($request->url(), 'api.openai.com')) {
