@@ -145,7 +145,7 @@ class LlmSynthesisServiceTest extends TestCase
 
         Http::fake(function ($request) {
             if (str_contains($request->url(), 'api.scaledown.ai')) {
-                if ($request['model'] === 'extract') {
+                if (($request->data()['model'] ?? null) === 'extract') {
                     return Http::response([
                         'choices' => [[
                             'message' => [
@@ -200,7 +200,7 @@ class LlmSynthesisServiceTest extends TestCase
             if (! str_contains($request->url(), 'api.openai.com')) {
                 return false;
             }
-            $prompt = $request['messages'][1]['content'] ?? '';
+            $prompt = $request->data()['messages'][1]['content'] ?? '';
 
             return str_contains($prompt, 'Microgrid islands cut outage minutes by 40 percent.')
                 && str_contains($prompt, 'Working summary of the microgrid manuscript.')
@@ -249,7 +249,7 @@ class LlmSynthesisServiceTest extends TestCase
             if (! str_contains($request->url(), 'api.openai.com')) {
                 return false;
             }
-            $prompt = $request['messages'][1]['content'] ?? '';
+            $prompt = $request->data()['messages'][1]['content'] ?? '';
 
             return str_contains($prompt, 'Raw excerpt about supply chain diagnostics.');
         });
