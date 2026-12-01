@@ -195,27 +195,6 @@ class LlmSynthesisServiceTest extends TestCase
 
         $this->assertStringContainsString('Synthesized from ScaleDown extracts', $brief);
 
-        $probe = app(LlmSynthesisService::class);
-        $m1 = new \ReflectionMethod($probe, 'scaledownConfigured');
-        $m1->setAccessible(true);
-        fwrite(STDERR, "\nCONFIGURED: ".var_export($m1->invoke($probe), true));
-        fwrite(STDERR, "\nKEY: ".var_export(Config::get('services.contextforge.scaledown_api_key'), true));
-        fwrite(STDERR, "\nENABLED: ".var_export(Config::get('services.contextforge.scaledown_enabled'), true));
-        $m2 = new \ReflectionMethod($probe, 'scaledownExtract');
-        $m2->setAccessible(true);
-        try {
-            fwrite(STDERR, "\nEXTRACT: ".json_encode($m2->invoke($probe, 'Title: X Abstract: Y')));
-        } catch (\Throwable $e) {
-            fwrite(STDERR, "\nEXTRACT THREW: ".$e->getMessage());
-        }
-
-        foreach (Http::recorded() as [$req, $resp]) {
-            fwrite(STDERR, "\nRECORDED: ".$req->url()." model=".($req->data()['model'] ?? '?')." status=".$resp->status());
-            if (str_contains($req->url(), 'api.openai.com')) {
-                fwrite(STDERR, "\nPROMPT: ".substr($req->data()['messages'][1]['content'] ?? '', 0, 400));
-            }
-        }
-
         // The frontier prompt must carry the grounded extracts, not the raw excerpt.
         Http::assertSent(function ($request) {
             if (! str_contains($request->url(), 'api.openai.com')) {
