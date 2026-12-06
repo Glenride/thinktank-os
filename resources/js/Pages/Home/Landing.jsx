@@ -42,28 +42,28 @@ const PROBLEM_STATS = [
 const APPROACH_STEPS = [
     {
         number: '01',
-        name: 'Research',
-        line: 'Investigate complex problems, examine evidence, and challenge conventional assumptions.',
+        name: 'SpinWave — Foundational Platform',
+        line: 'Persistent records, retrieval, provenance, verification, and knowledge licensing. The environment for organizing, preserving, retrieving, verifying, and exchanging structured information and intellectual works.',
     },
     {
         number: '02',
-        name: 'Intelligence',
-        line: 'Transform fragmented information into reliable, structured, actionable knowledge.',
+        name: 'Pearls — Intelligence Framework',
+        line: 'Collecting, evaluating, structuring, and monitoring information across complex systems — transforming fragmented information into structured, traceable, independently verifiable intelligence.',
     },
     {
         number: '03',
-        name: 'Technology',
-        line: 'Develop AI systems, software, and digital infrastructure that expand human capabilities.',
+        name: 'ShortageSignal — First Application',
+        line: 'Pharmaceutical supply intelligence: monitoring publicly reported drug shortages, structuring information from authoritative sources, tracking changes, and preserving historical records.',
     },
     {
         number: '04',
-        name: 'Innovation',
-        line: 'Turn discoveries and opportunities into new products, services, and ventures.',
+        name: 'Witness — Verification',
+        line: 'Cryptographic attestation and provenance, so records and where they came from stay independently examinable.',
     },
     {
         number: '05',
-        name: 'Implementation',
-        line: 'Build, test, deploy, and improve solutions that address real-world problems.',
+        name: 'Knowledge Exchange',
+        line: 'Licensing, blockchain verification, and contributor rewards — the economic layer that lets knowledge producers participate in the value their work creates.',
     },
 ];
 
@@ -146,10 +146,10 @@ const SUMMARY_CLS =
 export default function Landing({ auth }) {
     return (
         <div className="min-h-screen bg-paper font-serif text-ink selection:bg-sienna selection:text-ink dark:bg-night dark:text-cream">
-            <Head title="Putting Intelligence to Work.">
+            <Head title="Make knowledge useful, verifiable, accessible, and valuable.">
                 <meta
                     name="description"
-                    content="Glenride is an independent research and innovation institution. We close the gap between knowledge and application, technological capability and practical results, and human potential and meaningful progress."
+                    content="Glenride is developing intelligence infrastructure designed to transform fragmented information into structured, persistent, verifiable, and actionable knowledge."
                 />
             </Head>
 
@@ -157,7 +157,7 @@ export default function Landing({ auth }) {
                 auth={auth}
                 active="home"
                 navVariant="institutional"
-                subtitle="Independent Research and Innovation Institution"
+                subtitle="Intelligence Infrastructure"
             />
 
             {/* Hero — the central idea, in the first screen. */}
@@ -171,10 +171,13 @@ export default function Landing({ auth }) {
                 <div className="absolute inset-0 bg-ink/65" />
                 <div className="relative mx-auto max-w-7xl px-6 py-16 sm:py-24 lg:px-8 lg:py-32">
                     <h1 className="max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight text-paper sm:text-6xl">
-                        Putting Intelligence to Work.
+                        Make knowledge useful, verifiable, accessible, and
+                        valuable.
                     </h1>
                     <p className="mt-5 max-w-2xl text-base font-medium text-paper/85 sm:text-lg">
-                        Pioneering Human and AI Synergy for the Greatest Good.
+                        Glenride is building the infrastructure through which
+                        knowledge becomes intelligence, intelligence becomes
+                        accessible, and knowledge creates lasting value.
                     </p>
                     <div className="mt-8 flex flex-wrap gap-4">
                         <a
@@ -187,7 +190,7 @@ export default function Landing({ auth }) {
                             href="#approach"
                             className="rounded-full border border-paper/60 px-6 py-3 text-sm font-semibold text-paper transition hover:border-paper hover:bg-paper/10"
                         >
-                            Our Approach
+                            The Architecture
                         </a>
                     </div>
                 </div>
@@ -275,25 +278,27 @@ export default function Landing({ auth }) {
                 <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
                     <div className="max-w-3xl">
                         <h2 className={SECTION_HEADING}>
-                            Progress requires more than discovery. It requires
-                            application.
+                            Knowledge should not disappear into disconnected
+                            systems.
                         </h2>
                         <div className="mt-10 divide-y divide-line border-y border-line dark:divide-line-dark dark:border-line-dark">
                             <p className="py-5 font-display text-2xl font-bold leading-snug text-ink dark:text-cream">
-                                A research finding is only as valuable as what
-                                we can do with it.
+                                Valuable knowledge should remain attributable,
+                                verifiable, discoverable, and useful.
                             </p>
                             <p className="py-5 font-display text-2xl font-bold leading-snug text-ink dark:text-cream">
-                                Information is only useful when it helps us
-                                understand something.
+                                Fragmented information becomes intelligence
+                                when it is structured, persistent, and
+                                traceable.
                             </p>
                             <p className="py-5 font-display text-2xl font-bold leading-snug text-ink dark:text-cream">
-                                Technology only fulfills its potential when it
-                                solves a meaningful problem.
+                                The people who produce knowledge should
+                                participate in the value it creates.
                             </p>
                         </div>
                         <p className="mt-8 font-display text-2xl font-bold text-sienna-deep dark:text-sienna">
-                            Glenride exists to connect those capabilities.
+                            Glenride builds the infrastructure that connects
+                            them.
                         </p>
                         <details>
                             <summary className={SUMMARY_CLS}>
@@ -320,12 +325,14 @@ export default function Landing({ auth }) {
                 <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
                     <div className="max-w-3xl">
                         <h2 className={SECTION_HEADING}>
-                            From understanding problems to building solutions.
+                            One platform. Specialized intelligence. A
+                            knowledge economy.
                         </h2>
                         <p className={`mt-6 ${BODY_TEXT}`}>
-                            Rather than treating research, intelligence, and
-                            technology as separate disciplines, we bring them
-                            together in a continuous process.
+                            SpinWave is the foundational platform. Pearls is
+                            the intelligence framework. ShortageSignal is the
+                            first application — with Witness verification and
+                            a knowledge exchange layer across all of it.
                         </p>
                     </div>
 
@@ -383,12 +390,37 @@ export default function Landing({ auth }) {
                     <div className="mt-14 border-t border-line dark:border-line-dark">
                         <article className="border-b border-line py-10 dark:border-line-dark">
                             <h3 className="font-display text-2xl font-bold text-ink dark:text-cream">
-                                Pearls — Pharmaceutical Intelligence
+                                SpinWave — Foundational Platform
                             </h3>
                             <p className={`mt-3 max-w-3xl ${BODY_TEXT}`}>
-                                Evidence-based drug shortage intelligence that
-                                helps users distinguish documented shortage
-                                information from assumptions.
+                                The platform at the center of Glenride:
+                                information preservation, retrieval, provenance,
+                                verification, and exchange — supporting
+                                specialized intelligence frameworks and the
+                                licensing of intellectual works.
+                            </p>
+                            <p className="mt-4 font-mono text-xs uppercase tracking-widest text-ink-soft dark:text-cream-soft">
+                                Platform · Records · Verification
+                            </p>
+                            <a
+                                href="https://spinwave.tech"
+                                className="mt-5 inline-flex items-center font-mono text-sm font-semibold text-sienna-deep transition hover:text-ink dark:text-sienna dark:hover:text-cream"
+                            >
+                                Explore applications →
+                            </a>
+                        </article>
+
+                        <article className="border-b border-line py-10 dark:border-line-dark">
+                            <h3 className="font-display text-2xl font-bold text-ink dark:text-cream">
+                                ShortageSignal — Pharmaceutical Supply
+                                Intelligence
+                            </h3>
+                            <p className={`mt-3 max-w-3xl ${BODY_TEXT}`}>
+                                The first application of the Pearls framework,
+                                built on SpinWave. Evidence-based drug shortage
+                                intelligence that helps operators distinguish
+                                documented shortage information from
+                                assumptions.
                             </p>
                             <p className="mt-4 font-mono text-xs uppercase tracking-widest text-ink-soft dark:text-cream-soft">
                                 Research · Data Intelligence · Healthcare
@@ -508,29 +540,33 @@ export default function Landing({ auth }) {
                 <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
                     <div className="max-w-3xl">
                         <h2 className={SECTION_HEADING}>
-                            An institution built around the possibilities of
-                            progress.
+                            Intelligence infrastructure for a more accessible,
+                            verifiable, interconnected knowledge economy.
                         </h2>
                         <div className="mt-10 space-y-6">
                             <p className="font-display text-xl font-bold leading-snug text-ink dark:text-cream">
-                                Glenride brings together research, artificial
-                                intelligence, and engineering to solve complex
-                                problems and develop practical solutions.
+                                Glenride is developing intelligence
+                                infrastructure designed to transform fragmented
+                                information into structured, persistent,
+                                verifiable, and actionable knowledge.
                             </p>
                             <p className="font-display text-xl font-bold leading-snug text-ink dark:text-cream">
-                                Glenride is more than an individual product or
-                                service.
+                                At the center is SpinWave, a foundational
+                                platform for information preservation,
+                                retrieval, provenance, verification, and
+                                exchange.
                             </p>
                             <p className="font-display text-xl font-bold leading-snug text-ink dark:text-cream">
-                                We believe progress is a collective endeavor.
+                                Pearls is the framework. ShortageSignal is its
+                                first application.
                             </p>
                             <p className="font-display text-xl font-bold leading-snug text-ink dark:text-cream">
-                                The greatest problems require more than isolated
-                                expertise.
+                                Valuable knowledge should not disappear into
+                                disconnected databases and fragmented systems.
                             </p>
                             <p className="font-display text-xl font-bold leading-snug text-ink dark:text-cream">
-                                They require people, ideas, and capabilities
-                                working together.
+                                It should remain attributable, verifiable,
+                                discoverable, and useful.
                             </p>
                         </div>
                         <details>
@@ -574,17 +610,19 @@ export default function Landing({ auth }) {
                 <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
                     <div className="max-w-3xl">
                         <h2 className="font-display text-3xl font-bold tracking-tight text-paper sm:text-4xl">
-                            What could we accomplish if we learned to put our
-                            collective intelligence to work?
+                            What becomes possible when knowledge stays useful,
+                            verifiable, and accessible?
                         </h2>
                         <p className="mt-6 text-lg leading-relaxed text-paper/85">
                             We invite researchers, entrepreneurs,
                             organizations, and forward-thinking individuals to
-                            explore what becomes possible when knowledge,
-                            technology, and human ingenuity work together.
+                            explore what becomes possible when knowledge can
+                            be preserved, independently verified, discovered,
+                            licensed, and exchanged.
                         </p>
                         <p className="mt-8 font-display text-2xl font-bold text-sienna">
-                            Let&apos;s put intelligence to work.
+                            Make knowledge useful, verifiable, accessible, and
+                            valuable.
                         </p>
                         <div className="mt-8 flex flex-wrap gap-4">
                             <Link

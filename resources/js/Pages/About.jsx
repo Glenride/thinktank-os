@@ -13,7 +13,7 @@ export default function About({ auth }) {
             <Head title="About">
                 <meta
                     name="description"
-                    content="Glenride is an independent research and innovation institution. We close the gap between knowledge and application, technological capability and practical results, and human potential and meaningful progress."
+                    content="Glenride is developing intelligence infrastructure designed to transform fragmented information into structured, persistent, verifiable, and actionable knowledge."
                 />
             </Head>
             <InstitutionalHeader auth={auth} active="about" subtitle="About Glenride" />
@@ -24,27 +24,33 @@ export default function About({ auth }) {
                 </h1>
 
                 <p className="mt-6 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                    Glenride is an independent research and innovation
-                    institution.
+                    Glenride is developing intelligence infrastructure
+                    designed to transform fragmented information into
+                    structured, persistent, verifiable, and actionable
+                    knowledge.
                 </p>
                 <p className="mt-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                    We close the gap between knowledge and application,
-                    technological capability and practical results, and human
-                    potential and meaningful progress.
+                    At the center of this effort is SpinWave, a foundational
+                    platform that supports information preservation,
+                    retrieval, provenance, verification, and exchange.
                 </p>
                 <p className="mt-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                    We bring together research, artificial intelligence, and
-                    engineering to investigate complex problems and develop
-                    practical solutions.
+                    Its Pearls framework establishes a methodology for
+                    collecting, evaluating, structuring, and monitoring
+                    information across complex systems. Pearls&apos; first
+                    application, ShortageSignal, demonstrates this approach
+                    through pharmaceutical supply intelligence.
                 </p>
                 <p className="mt-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
-                    We help businesses and institutions make better decisions,
-                    researchers and professionals translate knowledge into
-                    application, and entrepreneurs and innovators turn
-                    promising ideas into viable products and ventures.
+                    Glenride&apos;s long-term vision is to build
+                    infrastructure for a more accessible and interconnected
+                    knowledge economy, where valuable information can be
+                    preserved, independently verified, discovered, licensed,
+                    and exchanged.
                 </p>
                 <p className="mt-5 font-display text-xl font-bold text-sienna-deep dark:text-sienna">
-                    Pioneering Human and AI Synergy for the Greatest Good.
+                    Make knowledge useful, verifiable, accessible, and
+                    valuable.
                 </p>
                 <p className="mt-5 font-mono text-sm text-ink-soft dark:text-cream-soft">
                     — D&apos;Vaughn House, Founder
@@ -56,11 +62,11 @@ export default function About({ auth }) {
                     </summary>
                     <div className="mt-4 space-y-4">
                         <p className={BODY_CLS}>
-                            Glenride is an independent research and innovation
-                            institution dedicated to closing the gap between
-                            knowledge and application, technological capability
-                            and practical results, and human potential and
-                            meaningful progress.
+                            Glenride is building infrastructure for a more
+                            accessible, verifiable, and interconnected
+                            knowledge economy — connecting the production,
+                            preservation, verification, discovery,
+                            distribution, and economic exchange of knowledge.
                         </p>
                         <p className={BODY_CLS}>
                             We bring together independent research, critical
@@ -174,8 +180,8 @@ export default function About({ auth }) {
                             that matter.
                         </p>
                         <p className={BODY_CLS}>
-                            Glenride. Pioneering Human and AI Synergy for the
-                            Greatest Good.
+                            Glenride. Make knowledge useful, verifiable,
+                            accessible, and valuable.
                         </p>
                     </div>
                 </details>

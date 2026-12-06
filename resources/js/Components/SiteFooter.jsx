@@ -20,8 +20,8 @@ export default function SiteFooter() {
                             Glenride
                         </p>
                         <p className="mt-1 text-xs text-cream-soft">
-                            Pioneering Human and AI Synergy for the Greatest
-                            Good.
+                            Make knowledge useful, verifiable, accessible, and
+                            valuable.
                         </p>
                     </div>
                     <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer">
@@ -41,7 +41,8 @@ export default function SiteFooter() {
                         © 2026 Glenride. All rights reserved.
                     </p>
                     <p className="text-xs text-cream-soft">
-                        An independent research and innovation institution.
+                        Intelligence infrastructure for a more accessible,
+                        verifiable, interconnected knowledge economy.
                     </p>
                 </div>
                 <p className="mt-4 text-[11px] leading-relaxed text-cream-soft">
