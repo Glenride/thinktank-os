@@ -33,20 +33,21 @@ class HomeController extends Controller
         // Plain-text homepage pitch for crawlers that don't run JS
         // (Blade <noscript>, same words as the interactive homepage).
         View::share('homeSeo', [
-            'headline' => 'Putting Intelligence to Work.',
-            'principle' => 'Pioneering Human and AI Synergy for the Greatest Good.',
+            'headline' => 'Make knowledge useful, verifiable, accessible, and valuable.',
+            'principle' => 'Glenride is building the infrastructure through which knowledge becomes intelligence, intelligence becomes accessible, and knowledge creates lasting value.',
             'hero' => [
                 'Knowledge is abundant. Technology is advancing. But turning what we know into meaningful progress remains one of our greatest challenges.',
-                'Glenride brings together research, artificial intelligence, and engineering to solve complex problems and develop practical solutions.',
+                'Glenride is developing intelligence infrastructure designed to transform fragmented information into structured, persistent, verifiable, and actionable knowledge.',
             ],
             'areas' => [
-                ['name' => 'Pearls — Pharmaceutical Intelligence', 'line' => 'Evidence-based drug shortage intelligence that helps users distinguish documented shortage information from assumptions.'],
+                ['name' => 'SpinWave — Foundational Platform', 'line' => 'Information preservation, retrieval, provenance, verification, and exchange — supporting specialized intelligence frameworks and the licensing of intellectual works.'],
+                ['name' => 'ShortageSignal — Pharmaceutical Supply Intelligence', 'line' => 'The first application of the Pearls framework, built on SpinWave. Evidence-based drug shortage intelligence that helps operators distinguish documented shortage information from assumptions.'],
                 ['name' => 'ThinkTank OS — Research Infrastructure', 'line' => 'Tools and systems designed to organize research, structure knowledge, and support analytical workflows.'],
                 ['name' => 'The Progress Problem — Independent Inquiry', 'line' => 'An intellectual publication examining the forces shaping human progress, technological development, and the systems that influence our lives.'],
             ],
             'proof' => "{$attestationIssued} attestations issued. {$attestationInForce} in force. {$attestationAnchored} anchored. Across {$publishedCount} published briefs in the Vanguard Library.",
             'scholars' => 'ThinkTank OS is the route for scholars: submit your work, and Glenride attests the record and anchors it to the blockchain.',
-            'closing' => "Let's put intelligence to work.",
+            'closing' => 'Make knowledge useful, verifiable, accessible, and valuable.',
         ]);
 
         $featuredBriefs = Manuscript::published()
