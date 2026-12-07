@@ -33,6 +33,10 @@ export default function About({ auth }) {
                     At the center of this effort is SpinWave, a foundational
                     platform that supports information preservation,
                     retrieval, provenance, verification, and exchange.
+                    SpinWave provides the infrastructure for specialized
+                    intelligence frameworks and applications while
+                    supporting the licensing and distribution of
+                    intellectual works.
                 </p>
                 <p className="mt-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
                     Its Pearls framework establishes a methodology for
@@ -42,11 +46,23 @@ export default function About({ auth }) {
                     through pharmaceutical supply intelligence.
                 </p>
                 <p className="mt-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
+                    Additional capabilities, including Witness and blockchain
+                    integration, extend the platform&apos;s ability to
+                    establish cryptographic attestations, support cross-chain
+                    transactions, and facilitate trusted information
+                    exchange. Its existing licensing workflow supports
+                    conventional payments, document delivery, and contributor
+                    rewards, with cross-chain Stanza rewards demonstrated on
+                    testnet.
+                </p>
+                <p className="mt-5 text-lg leading-relaxed text-ink-soft dark:text-cream-soft">
                     Glenride&apos;s long-term vision is to build
                     infrastructure for a more accessible and interconnected
                     knowledge economy, where valuable information can be
                     preserved, independently verified, discovered, licensed,
-                    and exchanged.
+                    and exchanged, creating opportunities for both individuals
+                    and institutions to benefit from the knowledge they
+                    produce and use.
                 </p>
                 <p className="mt-5 font-display text-xl font-bold text-sienna-deep dark:text-sienna">
                     Make knowledge useful, verifiable, accessible, and

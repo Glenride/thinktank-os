@@ -17,7 +17,7 @@
         @else
         <meta property="og:site_name" content="Glenride" />
         <meta property="og:url" content="https://glenride.com/" />
-        <meta property="og:title" content="Glenride — Independent Research and Innovation Institution" />
+        <meta property="og:title" content="Glenride — Intelligence Infrastructure Company" />
         <meta property="og:description" content="Find where critical systems break before harm, and publish a record anyone can check." />
         @endif
         @if($isTress)
@@ -32,7 +32,7 @@
         <meta name="twitter:title" content="Tress Column — The fair-launch exchange on Base" />
         <meta name="twitter:description" content="Configure, lock, prove — the fair-launch exchange on Base where every term is set in plain language at inception and never changed after." />
         @else
-        <meta name="twitter:title" content="Glenride — Independent Research and Innovation Institution" />
+        <meta name="twitter:title" content="Glenride — Intelligence Infrastructure Company" />
         <meta name="twitter:description" content="Find where critical systems break before harm, and publish a record anyone can check." />
         @endif
         @if($isTress)

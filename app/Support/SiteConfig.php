@@ -137,7 +137,7 @@ class SiteConfig
         $base = static::url();
 
         $static = [
-            'Home/Landing' => ['Glenride is an independent research and innovation institution. We close the gap between knowledge and application, technological capability and practical results, and human potential and meaningful progress. Supply chains, pharmaceutical data, and enterprise software systems.', '/index.md'],
+            'Home/Landing' => ['Glenride is developing intelligence infrastructure designed to transform fragmented information into structured, persistent, verifiable, and actionable knowledge. Supply chains, pharmaceutical data, and enterprise software systems.', '/index.md'],
             'Library/Index' => ["The Vanguard Library is Glenride's public reading room: published policy briefs, each with its evidence, verifier, and date.", '/library.md'],
             'Library/Thesis' => ['The Foundational Thesis: two essays on why technological velocity has outpaced institutional wisdom, and how human moral judgment must anchor autonomous execution.', '/thesis.md'],
             'Attestations/Index' => ['The public registry of Glenride attestations: every attested work carries a signed record with its claim, evidence, verifier, and timestamp — open to verification or challenge.', '/attestations.md'],

@@ -19,9 +19,9 @@
 
 return [
     'name' => 'Glenride',
-    'full_name' => 'Glenride — Independent Research and Innovation Institution',
+    'full_name' => 'Glenride — Intelligence Infrastructure Company',
     'url' => env('SITE_URL', 'https://glenride.com'),
-    'description' => 'Glenride is an independent research and innovation institution. We close the gap between knowledge and application, technological capability and practical results, and human potential and meaningful progress.',
+    'description' => 'Glenride is developing intelligence infrastructure designed to transform fragmented information into structured, persistent, verifiable, and actionable knowledge.',
     'tagline' => 'Find where critical systems break before the break becomes harm, publish a checkable record, and carry strong findings to the people who write the rules.',
     'founder' => "D'Vaughn House",
     'founder_title' => 'Independent AI Orchestrator',
