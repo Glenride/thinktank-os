@@ -1,0 +1,9 @@
+{
+    "seq": 9,
+    "entry_hash": "690de0c0443609bbd0274bc59197c78501b0f918b7227eb94e2c93a88d43a7b8",
+    "public_id": "GLR-AT-2026-N9NERK",
+    "issued_at": "2026-12-07T11:00:02+00:00",
+    "chain_digest": "39f1fc963aac160685968c7b2581d817f6836493981f0593264d4619103f316d",
+    "anchored_at": "2026-12-07T16:00:02+00:00",
+    "source": "thinktank-os attestation issuance log"
+}
