@@ -333,6 +333,11 @@ class FederalAlignmentTest extends TestCase
         return (string) file_get_contents(base_path('tests/Fixtures/Attestation/timestamp-fixture-token.b64'));
     }
 
+    private function fixtureTokenDigicert(): string
+    {
+        return (string) file_get_contents(base_path('tests/Fixtures/Attestation/timestamp-fixture-token-digicert.b64'));
+    }
+
     public function test_an_rfc3161_token_verifies_offline_against_its_payload(): void
     {
         $timestamps = app(TrustedTimestampService::class);
@@ -342,23 +347,31 @@ class FederalAlignmentTest extends TestCase
         $this->assertFalse($timestamps->verify($this->fixtureData(), 'not-a-token'));
     }
 
+    public function test_a_digicert_token_verifies_offline_against_its_payload(): void
+    {
+        $timestamps = app(TrustedTimestampService::class);
+
+        $this->assertTrue($timestamps->verify($this->fixtureData(), $this->fixtureTokenDigicert()));
+        $this->assertFalse($timestamps->verify('different bytes entirely', $this->fixtureTokenDigicert()));
+    }
+
     public function test_an_issuance_stores_the_timestamp_token_and_source(): void
     {
         config(['attestation.timestamp_enabled' => true]);
-        Http::fake(['freetsa.org/*' => Http::response(base64_decode($this->fixtureToken()), 200)]);
+        Http::fake(['timestamp.digicert.com/*' => Http::response(base64_decode($this->fixtureTokenDigicert()), 200)]);
 
         $attestation = $this->issueManual();
 
         $this->assertSame('timestamped', $attestation->timestamp_status);
         $this->assertNotEmpty($attestation->timestamp_token);
-        $this->assertSame('https://freetsa.org/tsr', $attestation->timestamp_source);
+        $this->assertSame('http://timestamp.digicert.com', $attestation->timestamp_source);
         $this->assertNotNull($attestation->timestamped_at);
     }
 
     public function test_a_failed_timestamp_request_never_blocks_issuance(): void
     {
         config(['attestation.timestamp_enabled' => true]);
-        Http::fake(['freetsa.org/*' => Http::response(null, 500)]);
+        Http::fake(['timestamp.digicert.com/*' => Http::response(null, 500)]);
 
         $attestation = $this->issueManual();
 

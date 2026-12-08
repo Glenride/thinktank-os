@@ -601,9 +601,13 @@ practices them:
 
 A hash chain proves relative order, not wall-clock time. Each new issuance
 therefore requests an RFC 3161 timestamp token from an independent
-timestamp authority (currently the free TSA at `https://freetsa.org/tsr`),
-over the exact canonical bytes that were signed. The token, its stated
-time, and the source are recorded on the attestation.
+timestamp authority (currently DigiCert's public TSA at
+`http://timestamp.digicert.com`), over the exact canonical bytes that
+were signed. The token, its stated time, and the source are recorded on
+the attestation. FreeTSA (`https://freetsa.org/tsr`) was the authority
+from launch until 2026-12-07, when its server began rejecting every
+request ("Error during serial number generation"); tokens issued under
+it keep verifying against its committed certificates.
 
 - **What a token proves.** The signed payload's hash existed at the
   authority's stated time, as attested by the authority named on the
@@ -612,9 +616,11 @@ time, and the source are recorded on the attestation.
 - **What it does not prove.** The truth of the record's contents, or
   anything about the signer beyond the signature itself.
 - **Verification.** The token verifies offline with the committed TSA
-  certificates (`resources/certs/freetsa/`), using standard OpenSSL
-  timestamp verification. The command `attestations:verify-timestamp`
-  reports signature, timestamp, and chain entry for one record.
+  certificates (`resources/certs/digicert/` for DigiCert tokens,
+  `resources/certs/freetsa/` for tokens issued under FreeTSA before
+  2026-12-08), using standard OpenSSL timestamp verification. The
+  command `attestations:verify-timestamp` reports signature,
+  timestamp, and chain entry for one record.
 - **Failure handling.** If the authority cannot be reached, issuance
   still completes and the record is marked timestamp-pending/failed; the
   daily `attestations:timestamp-missing` command retries. No timestamp is

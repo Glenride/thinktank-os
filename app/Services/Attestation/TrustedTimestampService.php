@@ -125,6 +125,13 @@ class TrustedTimestampService
     /**
      * Verify a stored token against the payload bytes it timestamps.
      * Uses the committed TSA certificates; needs no network access.
+     *
+     * A token verifies against any timestamp authority listed in
+     * config('attestation.timestamp_authorities'). That is what lets
+     * already-issued FreeTSA tokens keep verifying after the active
+     * authority moved to DigiCert: the authority that issued a token
+     * is the one whose certificates verify it, and every listed
+     * authority is one Glenride trusts.
      */
     public function verify(string $payload, string $tokenBase64): bool
     {
@@ -134,13 +141,26 @@ class TrustedTimestampService
             return false;
         }
 
-        $cacert = (string) config('attestation.tsa_cacert', '');
-        $tsaCert = (string) config('attestation.tsa_cert', '');
+        $authorities = (array) config('attestation.timestamp_authorities', []);
 
-        if (! is_file($cacert) || ! is_file($tsaCert)) {
-            return false;
+        foreach ($authorities as $authority) {
+            $cacert = (string) ($authority['cacert'] ?? '');
+            $tsaCert = (string) ($authority['cert'] ?? '');
+
+            if (! is_file($cacert) || ! is_file($tsaCert)) {
+                continue;
+            }
+
+            if ($this->verifyAgainst($payload, $token, $cacert, $tsaCert)) {
+                return true;
+            }
         }
 
+        return false;
+    }
+
+    private function verifyAgainst(string $payload, string $token, string $cacert, string $tsaCert): bool
+    {
         $dir = sys_get_temp_dir().'/glenride-tsv-'.uniqid('', true);
 
         try {

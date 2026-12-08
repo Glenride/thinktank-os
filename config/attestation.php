@@ -65,14 +65,32 @@ return [
     ],
 
     /*
-     * RFC 3161 trusted timestamping (free TSA). A timestamp token is
-     * requested for each new issuance and stored on the record. If the
-     * TSA is unreachable, issuance still completes and the record is
-     * marked timestamp-pending; the attestations:timestamp-missing
-     * command retries. No timestamp is ever invented.
+     * RFC 3161 trusted timestamping. A timestamp token is requested
+     * for each new issuance and stored on the record. If the TSA is
+     * unreachable, issuance still completes and the record is marked
+     * timestamp-pending; the attestations:timestamp-missing command
+     * retries. No timestamp is ever invented.
+     *
+     * Active authority (since 2026-12-08): DigiCert's public TSA at
+     * http://timestamp.digicert.com — free, no account, in continuous
+     * operation for code-signing timestamping. FreeTSA was the
+     * authority from launch until 2026-12-07, when its server began
+     * rejecting every request ("Error during serial number
+     * generation"); it stays listed below so tokens already issued
+     * under it keep verifying. Verification accepts a token from any
+     * listed authority; the record's timestamp_source names which
+     * authority issued that record's token.
      */
     'timestamp_enabled' => env('ATTESTATION_TIMESTAMP_ENABLED', true),
-    'tsa_url' => env('ATTESTATION_TSA_URL', 'https://freetsa.org/tsr'),
-    'tsa_cacert' => resource_path('certs/freetsa/cacert.pem'),
-    'tsa_cert' => resource_path('certs/freetsa/tsa.crt'),
+    'tsa_url' => env('ATTESTATION_TSA_URL', 'http://timestamp.digicert.com'),
+    'timestamp_authorities' => [
+        'http://timestamp.digicert.com' => [
+            'cacert' => resource_path('certs/digicert/cacert.pem'),
+            'cert' => resource_path('certs/digicert/tsa.crt'),
+        ],
+        'https://freetsa.org/tsr' => [
+            'cacert' => resource_path('certs/freetsa/cacert.pem'),
+            'cert' => resource_path('certs/freetsa/tsa.crt'),
+        ],
+    ],
 ];
