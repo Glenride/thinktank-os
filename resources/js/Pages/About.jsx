@@ -10,12 +10,7 @@ const BODY_CLS = 'leading-relaxed text-ink-soft dark:text-cream-soft';
 export default function About({ auth }) {
     return (
         <div className="min-h-screen bg-paper text-ink dark:bg-night dark:text-cream font-serif selection:bg-sienna selection:text-ink">
-            <Head title="About">
-                <meta
-                    name="description"
-                    content="Glenride is developing intelligence infrastructure designed to transform fragmented information into structured, persistent, verifiable, and actionable knowledge."
-                />
-            </Head>
+            <Head title="About" />
             <InstitutionalHeader auth={auth} active="about" subtitle="About Glenride" />
 
             <main className="mx-auto max-w-3xl px-6 py-16 sm:py-20 lg:px-8">

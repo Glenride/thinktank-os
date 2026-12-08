@@ -177,7 +177,7 @@ export default function Thesis({ auth }) {
                         <a href="https://dvaughnhouse.com/privacy" className="hover:text-ink dark:hover:text-cream transition">
                             Privacy
                         </a>
-                        <a href="https://dvaughnhouse.com/#contact" className="hover:text-ink dark:hover:text-cream transition">
+                        <a href="https://glenride.com/about" className="hover:text-ink dark:hover:text-cream transition">
                             Contact
                         </a>
                     </div>

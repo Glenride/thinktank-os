@@ -1,27 +1,22 @@
-// The ThinkTank OS stylesheet loads only on non-Tress pages. Tress Column
-// surfaces are scoped to tress-tokens.css (Brand Guidelines 2026-11-20)
-// via TressShell, so the shared stylesheet and its off-brand palette
-// never reach them.
-// Dynamic import keeps app.css out of the Tress bundle entirely.
-if (!document.body.classList.contains('tc-page')) {
-    import('../css/app.css');
-}
+// The Blade shell loads app.css as a Vite entry on non-Tress pages, so
+// the stylesheet is render-blocking in the raw HTML instead of arriving
+// after JavaScript and shifting the page. Tress Column surfaces stay
+// scoped to tress-tokens.css via TressShell.
 import './bootstrap';
 
 import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot } from 'react-dom/client';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
-
 createInertiaApp({
     title: (title) => {
         // Tress Column pages carry their own "Tress Column — ..." title
-        // (TressShell sets it); never append the ThinkTank OS app name.
+        // (TressShell sets it); never append the Glenride name.
         if (document.body.classList.contains('tc-page')) {
             return title || 'Tress Column';
         }
-        return title ? `${title} - ${appName}` : appName;
+        if (!title) return 'Glenride — Intelligence Infrastructure Company';
+        return title.includes('Glenride') ? title : `${title} | Glenride`;
     },
     resolve: (name) =>
         resolvePageComponent(
@@ -29,6 +24,7 @@ createInertiaApp({
             import.meta.glob('./Pages/**/*.jsx'),
         ),
     setup({ el, App, props }) {
+        document.querySelector('[data-server-heading]')?.remove();
         const root = createRoot(el);
 
         root.render(<App {...props} />);

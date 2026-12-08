@@ -146,12 +146,7 @@ const SUMMARY_CLS =
 export default function Landing({ auth }) {
     return (
         <div className="min-h-screen bg-paper font-serif text-ink selection:bg-sienna selection:text-ink dark:bg-night dark:text-cream">
-            <Head title="Make knowledge useful, verifiable, accessible, and valuable.">
-                <meta
-                    name="description"
-                    content="Glenride is developing intelligence infrastructure designed to transform fragmented information into structured, persistent, verifiable, and actionable knowledge."
-                />
-            </Head>
+            <Head title="Make knowledge useful, verifiable, accessible, and valuable." />
 
             <InstitutionalHeader
                 auth={auth}
@@ -165,7 +160,10 @@ export default function Landing({ auth }) {
                 <img
                     src="/images/heroes/hero-port-sunset.webp"
                     alt=""
+                    width="1920"
+                    height="822"
                     fetchPriority="high"
+                    decoding="async"
                     className="absolute inset-0 h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-ink/65" />

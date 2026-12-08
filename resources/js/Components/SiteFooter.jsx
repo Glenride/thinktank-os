@@ -6,7 +6,7 @@
 export default function SiteFooter() {
     const legal = [
         { label: 'About', href: '/about' },
-        { label: 'Contact', href: 'https://glenride.com/#contact' },
+        { label: 'Contact', href: 'https://glenride.com/about' },
         { label: 'Terms of Service', href: 'https://glenride.com/terms' },
         { label: 'Privacy Policy', href: 'https://glenride.com/privacy' },
     ];

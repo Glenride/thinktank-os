@@ -53,7 +53,7 @@ class HomeRenderer implements MarkdownRenderer
                 ['text' => 'Essays', 'path' => '/essays'],
                 ['text' => 'Standards', 'path' => '/standards'],
                 ['text' => 'The Store', 'path' => '/store'],
-                ['text' => 'Contact', 'path' => 'https://dvaughnhouse.com/#contact'],
+                ['text' => 'Contact', 'path' => 'https://glenride.com/about'],
             ],
         );
     }

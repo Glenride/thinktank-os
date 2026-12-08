@@ -7,12 +7,7 @@ const DIGEST_BRIEF = '/briefs/drug-shortage-digest';
 export default function List({ auth }) {
     return (
         <div className="min-h-screen bg-paper text-ink dark:bg-night dark:text-cream font-serif selection:bg-sienna selection:text-ink">
-            <Head title="Drug Shortage List">
-                <meta
-                    name="description"
-                    content="The U.S. drug shortage list, published weekly by Glenride from FDA and ASHP data — current shortages, what resolved, and what changed."
-                />
-            </Head>
+            <Head title="Drug Shortage List" />
             <InstitutionalHeader auth={auth} active="research" subtitle="Drug Shortage Signal" />
 
             <main className="mx-auto max-w-3xl px-6 py-16 sm:py-20 lg:px-8">

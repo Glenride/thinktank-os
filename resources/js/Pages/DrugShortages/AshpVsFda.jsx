@@ -7,12 +7,7 @@ const DIGEST_BRIEF = '/briefs/drug-shortage-digest';
 export default function AshpVsFda({ auth }) {
     return (
         <div className="min-h-screen bg-paper text-ink dark:bg-night dark:text-cream font-serif selection:bg-sienna selection:text-ink">
-            <Head title="ASHP vs FDA Drug Shortage List">
-                <meta
-                    name="description"
-                    content="ASHP vs FDA drug shortage list: why the two lists disagree, what each counts, and how Glenride reads them together."
-                />
-            </Head>
+            <Head title="ASHP vs FDA Drug Shortage List" />
             <InstitutionalHeader auth={auth} active="research" subtitle="Drug Shortage Signal" />
 
             <main className="mx-auto max-w-3xl px-6 py-16 sm:py-20 lg:px-8">

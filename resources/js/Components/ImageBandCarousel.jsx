@@ -55,8 +55,9 @@ export default function ImageBandCarousel({ images = [], overlayLine, label = 'I
                     key={src}
                     src={src}
                     alt=""
-                    loading={i === 0 ? 'eager' : 'lazy'}
-                    fetchPriority={i === 0 ? 'high' : 'auto'}
+                    loading="lazy"
+                    fetchPriority="low"
+                    decoding="async"
                     aria-hidden={i !== index}
                     className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
                         i === index ? 'opacity-100' : 'opacity-0'

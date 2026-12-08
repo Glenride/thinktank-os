@@ -197,9 +197,9 @@ class MarkdownReadableTest extends TestCase
         $response->assertSee('Disallow: /dashboard', false);
         $response->assertSee('Disallow: /sops', false);
         $response->assertSee('Sitemap: https://glenride.com/sitemap.xml', false);
-        // Training crawlers are NOT newly allowed (no decision given).
-        $response->assertDontSee('GPTBot', false);
-        $response->assertDontSee('ClaudeBot', false);
+        $response->assertSee("User-agent: GPTBot\nAllow: /\nDisallow: /dashboard", false);
+        $response->assertSee("User-agent: ClaudeBot\nAllow: /\nDisallow: /dashboard", false);
+        $response->assertSee("User-agent: Google-Extended\nAllow: /\nDisallow: /dashboard", false);
     }
 
     public function test_sitemap_has_public_routes_but_no_md_urls(): void
@@ -211,6 +211,8 @@ class MarkdownReadableTest extends TestCase
         $response->assertOk();
         $response->assertSee('https://glenride.com/standards', false);
         $response->assertSee('https://glenride.com/research/attestations', false);
+        $response->assertSee('https://glenride.com/about', false);
+        $response->assertSee('https://glenride.com/ai-instructions', false);
         $response->assertDontSee('.md', false);
     }
 
@@ -233,6 +235,29 @@ class MarkdownReadableTest extends TestCase
             ->assertOk()
             ->assertSee('<meta name="ai-summary"', false)
             ->assertSee('<link rel="alternate" type="text/markdown" href="https://glenride.com/index.md">', false);
+    }
+
+    public function test_homepage_html_carries_server_rendered_seo_signals(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('<title inertia>Glenride — Intelligence Infrastructure Company</title>', false)
+            ->assertSee('<meta name="description"', false)
+            ->assertSee('<meta name="robots" content="index, follow', false)
+            ->assertSee('<meta name="author" content="D\'Vaughn House"', false)
+            ->assertSee('<link rel="canonical" href="https://glenride.com/">', false)
+            ->assertSee('<h1 data-server-heading', false)
+            ->assertSee('href="/ai-instructions"', false);
+    }
+
+    public function test_ai_instructions_page_is_public_and_citable(): void
+    {
+        $this->get('/ai-instructions')
+            ->assertOk()
+            ->assertSee('<h1>AI instructions for Glenride</h1>', false)
+            ->assertSee('SpinWave is the database', false)
+            ->assertSee('Witness is the secure data attestation layer', false)
+            ->assertSee('<link rel="canonical" href="https://glenride.com/ai-instructions">', false);
     }
 
     public function test_login_page_carries_no_ai_signals(): void

@@ -35,7 +35,7 @@ class SiteConfig
 
     public static function contactUrl(): string
     {
-        return (string) Config::get('site.contact_url', 'https://dvaughnhouse.com/#contact');
+        return (string) Config::get('site.contact_url', 'https://glenride.com/about');
     }
 
     public static function contactEmail(): string
@@ -78,12 +78,15 @@ class SiteConfig
             'description' => static::description(),
             'founder' => [
                 '@type' => 'Person',
+                '@id' => static::canonical('/about').'#founder',
                 'name' => (string) Config::get('site.founder', "D'Vaughn House"),
                 'jobTitle' => (string) Config::get('site.founder_title', ''),
+                'url' => static::canonical('/about'),
             ],
             'contactPoint' => [
                 '@type' => 'ContactPoint',
-                'url' => static::contactUrl(),
+                'url' => static::canonical('/about'),
+                'email' => static::contactEmail(),
                 'contactType' => 'general',
             ],
         ];
@@ -115,6 +118,84 @@ class SiteConfig
         $json = json_encode(static::organizationJsonLd(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
         return str_replace('</script', '<\/script', (string) $json);
+    }
+
+    /**
+     * Server-rendered SEO signals for the Blade shell. Crawlers that do
+     * not run JavaScript must still see the title, description,
+     * canonical, robots directive, and author in the raw HTML.
+     *
+     * @param array{component?: string, props?: array<string, mixed>} $page
+     * @return array{title: string, description: string, canonical: string, robots: string, author: string}
+     */
+    public static function seoSignals(array $page, string $path, string $host): array
+    {
+        $component = (string) ($page['component'] ?? '');
+        $props = $page['props'] ?? [];
+        $path = '/'.trim($path, '/');
+        $isTress = str_starts_with($component, 'TressColumn/')
+            || str_starts_with($component, 'TradingTerminal/')
+            || str_starts_with($component, 'OpsConsole/')
+            || str_starts_with($component, 'PlusPortal/');
+
+        $titles = [
+            'Home/Landing' => 'Glenride — Intelligence Infrastructure Company',
+            'About' => 'About Glenride | Intelligence Infrastructure',
+            'Library/Index' => 'The Vanguard Library | Glenride',
+            'Library/Thesis' => 'The Foundational Thesis | Glenride',
+            'Attestations/Index' => 'Attestations Registry | Glenride',
+            'Essays/Index' => 'Essays | Glenride',
+            'Standards/Show' => 'How Glenride Works | Standards',
+            'Store/Index' => 'The Glenride Store | Field Guides and Briefings',
+            'Research/Index' => 'Research and Original Statistics | Glenride',
+            'Research/Attestations' => 'Glenride Attestations Research | Glenride',
+            'DrugShortages/Current' => 'Current U.S. Drug Shortages | Glenride',
+            'DrugShortages/List' => 'U.S. Drug Shortage List | Glenride',
+            'DrugShortages/FdaList' => 'FDA Drug Shortage List | Glenride',
+            'DrugShortages/AshpVsFda' => 'ASHP vs FDA Drug Shortage List | Glenride',
+            'Labs/Index' => 'Glenride Labs | Intelligence Infrastructure',
+        ];
+
+        $descriptions = [
+            'About' => static::description(),
+            'DrugShortages/Current' => 'Current drug shortages in the U.S., measured weekly by Glenride from FDA and ASHP data — what is in shortage, what resolved, and why.',
+            'DrugShortages/List' => 'The U.S. drug shortage list, published weekly by Glenride from FDA and ASHP data — current shortages, what resolved, and what changed.',
+            'DrugShortages/FdaList' => 'The FDA drug shortage list, explained: what the FDA counts, how it differs from ASHP, and where to check the list itself. From Glenride.',
+            'DrugShortages/AshpVsFda' => 'ASHP vs FDA drug shortage list: why the two lists disagree, what each counts, and how Glenride reads them together.',
+            'Labs/Index' => 'Glenride Labs builds and tests intelligence infrastructure for structured, persistent, verifiable, and actionable knowledge.',
+        ];
+
+        $title = $titles[$component] ?? null;
+        if ($component === 'Library/Show' && ! empty($props['manuscript']['title'])) {
+            $title = $props['manuscript']['title'].' | Glenride';
+        } elseif ($component === 'Attestations/Show' && ! empty($props['attestation']['public_id'])) {
+            $title = 'Attestation '.$props['attestation']['public_id'].' | Glenride';
+        } elseif (($component === 'Essays/Show' || $component === 'Legal/Show') && ! empty($props['document']['title'])) {
+            $title = $props['document']['title'].' | Glenride';
+        }
+
+        $aiHead = static::headSignals($page);
+        $description = $descriptions[$component]
+            ?? ($aiHead['summary'] ?? static::description());
+
+        $publicComponents = array_merge(array_keys($titles), [
+            'Library/Show',
+            'Attestations/Show',
+            'Essays/Show',
+            'Legal/Show',
+        ]);
+
+        return [
+            'title' => $title ?? ($isTress ? 'Tress Column — The fair-launch exchange on Base' : static::fullName()),
+            'description' => $description,
+            'canonical' => $isTress
+                ? 'https://'.$host.($path === '/' ? '/' : $path)
+                : static::canonical($path),
+            'robots' => in_array($component, $publicComponents, true)
+                ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+                : 'noindex, nofollow',
+            'author' => (string) Config::get('site.founder', "D'Vaughn House"),
+        ];
     }
 
     /**

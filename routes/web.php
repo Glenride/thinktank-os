@@ -44,6 +44,7 @@ Route::domain('tc.dvaughnhouse.com')->group(function () {
 Route::get('/llms.txt', [MarkdownController::class, 'llmsTxt'])->name('ai.llms')->withoutMiddleware(HandleInertiaRequests::class);
 Route::get('/llms-full.txt', [MarkdownController::class, 'llmsFullTxt'])->name('ai.llmsFull')->withoutMiddleware(HandleInertiaRequests::class);
 Route::get('/ai.txt', [MarkdownController::class, 'aiTxt'])->name('ai.policy')->withoutMiddleware(HandleInertiaRequests::class);
+Route::get('/ai-instructions', [MarkdownController::class, 'aiInstructions'])->name('ai.instructions')->withoutMiddleware(HandleInertiaRequests::class);
 Route::get('/robots.txt', [MarkdownController::class, 'robotsTxt'])->name('ai.robots')->withoutMiddleware(HandleInertiaRequests::class);
 Route::get('/sitemap.xml', [MarkdownController::class, 'sitemapXml'])->name('ai.sitemap')->withoutMiddleware(HandleInertiaRequests::class);
 Route::get('/api/md/_catalog', [MarkdownController::class, 'catalog'])->name('md.catalog')->withoutMiddleware(HandleInertiaRequests::class);

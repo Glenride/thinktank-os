@@ -24,16 +24,13 @@ return [
     'description' => 'Glenride is developing intelligence infrastructure designed to transform fragmented information into structured, persistent, verifiable, and actionable knowledge.',
     'tagline' => 'Find where critical systems break before the break becomes harm, publish a checkable record, and carry strong findings to the people who write the rules.',
     'founder' => "D'Vaughn House",
-    'founder_title' => 'Independent AI Orchestrator',
-    // Contact lives on the routing hub; there is no public Glenride inbox.
-    'contact_url' => 'https://dvaughnhouse.com/#contact',
-    'contact_email' => 'dvaughn@dvaughnhouse.com',
+    'founder_title' => 'AI Operations & Research Systems',
+    'contact_url' => 'https://glenride.com/about',
+    'contact_email' => 'dvaughn@glenride.com',
     // No logo file ships in this repo, so none is claimed here. Add the
     // path when a logo asset lands in public/images.
     'logo' => null,
     'founded' => '2026',
     'audience' => 'Operators and decision-makers: corporate executives, manufacturing leaders, and institutional policymakers, plus scholars and fellows working on supply-chain resilience, pharmaceutical data, and enterprise software systems.',
-    'same_as' => [
-        'https://dvaughnhouse.com',
-    ],
+    'same_as' => [],
 ];
