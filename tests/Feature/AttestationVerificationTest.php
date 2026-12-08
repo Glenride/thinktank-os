@@ -429,6 +429,37 @@ class AttestationVerificationTest extends TestCase
             ->assertSessionHasErrors('subject_hash_override');
     }
 
+    public function test_signature_survives_canonical_url_change(): void
+    {
+        // December 2026: the site moved from dvaughnhouse.org to
+        // glenride.com and every previously issued Ed25519 record
+        // stopped verifying, because the statement embedded in the
+        // signed payload is rebuilt from the live canonical URL. The
+        // statement stored at issuance must make verification
+        // independent of the current site URL.
+        $issuer = $this->issuer();
+
+        $attestation = $this->service()->issueManual([
+            'subject_title' => 'Weekly drug-shortage digest, December 7',
+            'claim' => 'A claim for the canonical-URL regression test.',
+            'subject_kind' => 'report',
+            'subject_hash_override' => hash('sha256', 'canonical-url-test'),
+        ], $issuer);
+
+        $this->assertNotEmpty($attestation->statement_text);
+        $this->assertTrue($this->service()->verifySignature($attestation->fresh()));
+
+        config(['site.url' => 'https://dvaughnhouse.org']);
+        $this->assertTrue($this->service()->verifySignature($attestation->fresh()));
+
+        config(['site.url' => 'https://example.com']);
+        $this->assertTrue($this->service()->verifySignature($attestation->fresh()));
+
+        // The displayed statement is the stored one, not a re-render
+        // under the new URL.
+        $this->assertStringContainsString('https://glenride.com/attestations/', $attestation->fresh()->statement());
+    }
+
     public function test_anchor_recording_stores_tx_contract_and_chain(): void
     {
         $author = $this->plainUser();

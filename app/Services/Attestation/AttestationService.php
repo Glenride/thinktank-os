@@ -218,6 +218,7 @@ class AttestationService
             'signature' => $signed['signature'],
             'signature_method' => $signed['method'],
             'key_id' => $signed['key_id'],
+            'statement_text' => $signed['statement'],
             'timestamp_status' => 'pending',
             'authorization_evidence' => self::DIRECT_AUTHORIZATION,
             'verifier_id' => $verifier->id,
@@ -366,6 +367,7 @@ class AttestationService
                 'signature' => $signed['signature'],
                 'signature_method' => $signed['method'],
                 'key_id' => $signed['key_id'],
+                'statement_text' => $signed['statement'],
                 'timestamp_status' => 'pending',
                 'authorization_evidence' => $authorization,
                 'verifier_id' => $verifier->id,
@@ -530,7 +532,13 @@ class AttestationService
      * Sign a new issuance with Ed25519: build the statement from the
      * pending fields, bind it into the canonical payload, and sign.
      *
-     * @return array{signature: string, key_id: string, method: string}
+     * The rendered statement is returned alongside the signature so
+     * the caller stores the exact signed bytes on the record; see
+     * Attestation::statement(). Verification must never depend on a
+     * value (like the live canonical URL) that can change after
+     * issuance.
+     *
+     * @return array{signature: string, key_id: string, method: string, statement: string}
      */
     private function signEd25519(
         string $publicId,
@@ -572,7 +580,10 @@ class AttestationService
             version: $version,
         );
 
-        return $this->keys->sign($payload);
+        $signed = $this->keys->sign($payload);
+        $signed['statement'] = $statement;
+
+        return $signed;
     }
 
     /**

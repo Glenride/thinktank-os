@@ -51,6 +51,7 @@ class Attestation extends Model
         'entered_via',
         'subject_title',
         'claim',
+        'statement_text',
         'evidence_manifest',
         'subject_hash',
         'signature',
@@ -95,12 +96,24 @@ class Attestation extends Model
     }
 
     /**
-     * The attestation statement that accompanies this record, rendered
-     * deterministically from its stored fields. Display-only: rendering
-     * never changes any stored field or signed byte.
+     * The attestation statement that accompanies this record.
+     *
+     * The exact text signed at issuance, stored on the record. The
+     * statement embeds the site's canonical URL, which is read live
+     * from config when rendered — after the November 2026 move from
+     * dvaughnhouse.org to glenride.com, every previously issued
+     * Ed25519 record stopped verifying because the rebuilt statement
+     * no longer matched the signed bytes. Returning the stored text
+     * makes display and verification reproducible from stored fields
+     * alone. Records issued before this field existed fall back to
+     * the live rendering until backfilled.
      */
     public function statement(): string
     {
+        if (is_string($this->statement_text) && $this->statement_text !== '') {
+            return $this->statement_text;
+        }
+
         return AttestationStatement::render($this);
     }
 
