@@ -157,6 +157,7 @@ class SiteConfig
         ];
 
         $descriptions = [
+            'Home/Landing' => static::description(),
             'About' => static::description(),
             'DrugShortages/Current' => 'Current drug shortages in the U.S., measured weekly by Glenride from FDA and ASHP data — what is in shortage, what resolved, and why.',
             'DrugShortages/List' => 'The U.S. drug shortage list, published weekly by Glenride from FDA and ASHP data — current shortages, what resolved, and what changed.',
