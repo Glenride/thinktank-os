@@ -59,4 +59,4 @@ Once our inventory and risk assessment are complete, we will publish the outcome
 - [Joint ONCD/NSA/CISA statement](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/)
 - [NIST FIPS 203/204/205 approval](https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips)
 
-<!-- PRESS-RELEASE-LINK-SLOT: replace this comment with the press release link line when the wire URL is available. -->
+[Press release via PR.com (distribution December 14, 2026)](https://www.pr.com/company-profile/press-releases/496109)
