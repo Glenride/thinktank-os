@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Witness attestation proof",
+  "type": "object",
+  "required": [
+    "public_id",
+    "subject_kind",
+    "subject_title",
+    "subject_hash",
+    "claim",
+    "issued_at",
+    "issuer_name",
+    "status",
+    "signature",
+    "signature_method",
+    "version"
+  ],
+  "properties": {
+    "public_id": {
+      "type": "string",
+      "pattern": "^GLR-AT-[0-9]{4}-[A-Z0-9]{6}$"
+    },
+    "subject_kind": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject_title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_manifest": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "issued_at": {
+      "type": "string"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "issuer_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "issued",
+        "challenged",
+        "revoked"
+      ]
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature_method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "key_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "statement_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timestamp_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "revoked_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "revocation_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "additionalProperties": true
+}

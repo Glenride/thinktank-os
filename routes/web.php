@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AttestationController;
+use App\Http\Controllers\AttestationMetricsController;
 use App\Http\Controllers\CreditController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegalController;
@@ -97,6 +98,8 @@ Route::middleware('auth')->group(function () {
 // Public Glenride Attestations (Witness) — verify and key-statement must register before show
 Route::get('/attestations', [AttestationController::class, 'index'])->name('attestations.index');
 Route::post('/attestations/verify', [AttestationController::class, 'verify'])->name('attestations.verify');
+Route::get('/attestations/metrics', AttestationMetricsController::class)->name('attestations.metrics');
+Route::get('/attestations/revocations', [AttestationMetricsController::class, 'revocations'])->name('attestations.revocations');
 Route::get('/attestations/key-statement', [AttestationController::class, 'keyStatement'])->name('attestations.keyStatement');
 Route::get('/attestations/{key}', [AttestationController::class, 'show'])->name('attestations.show');
 
