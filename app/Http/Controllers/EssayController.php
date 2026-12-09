@@ -28,6 +28,14 @@ class EssayController extends Controller
             'meta' => '~9,500 words · 123 verified sources · 9 sections',
             'description' => 'The flagship essay and founder\'s thesis: our technological capabilities are outpacing our wisdom and governance, and the answer is independent infrastructure built under Human Primacy. Written as the standard Glenride\'s scholars are held to — every claim wired to evidence, limits stated plainly.',
         ],
+        'nsa-post-quantum-open-letter' => [
+            'file' => 'nsa-post-quantum-open-letter.html',
+            'id' => 'OPEN-LETTER-001',
+            'title' => 'Glenride Response to NSA Post-Quantum Cryptography Guidance',
+            'status' => 'Open Letter · December 9, 2026',
+            'meta' => 'Open letter · ~750 words',
+            'description' => 'Glenride\'s open letter responding to NSA post-quantum cryptography guidance: what the guidance says, why signature longevity matters for Witness attestations, and the transition commitments Glenride is making.',
+        ],
     ];
 
     /**
