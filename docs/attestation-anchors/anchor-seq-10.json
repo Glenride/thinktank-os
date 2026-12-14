@@ -1,0 +1,9 @@
+{
+    "seq": 10,
+    "entry_hash": "40d81cac6419c54b8e2940a7e0904d4150aa0c6e223e3c08a977d74129dde625",
+    "public_id": "GLR-AT-2026-EMYMPS",
+    "issued_at": "2026-12-14T11:00:01+00:00",
+    "chain_digest": "66486691c6bbc3acca7585d6849e69dfacf3aba96d14833da495bceb64522345",
+    "anchored_at": "2026-12-14T16:00:00+00:00",
+    "source": "thinktank-os attestation issuance log"
+}
