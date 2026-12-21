@@ -1,0 +1,9 @@
+{
+    "seq": 11,
+    "entry_hash": "409350bef7c5b2672ed20e145820d11db0b9d4d9a41548a787fe7ff536ccb2c4",
+    "public_id": "GLR-AT-2026-BX5VJD",
+    "issued_at": "2026-12-21T11:00:03+00:00",
+    "chain_digest": "e56a439d09d4acfba31252f12c1e9f5b0b499eaaa8f63175070fb50c029442ac",
+    "anchored_at": "2026-12-21T16:00:02+00:00",
+    "source": "thinktank-os attestation issuance log"
+}
